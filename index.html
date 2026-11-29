@@ -591,7 +591,7 @@ button.small{
 <button class="green" style="background:#25D366" onclick="whatsRevendedoraDetalhe()">📱 CHAMAR ELA NO WHATSAPP</button>
 <button class="orange" onclick="mandarCodigoRevendedoraDetalhe()">📱 MANDAR CÓDIGO PELO WHATSAPP</button>
 <button class="green" style="background:#0284c7" onclick="liberarRevendedoraDetalhe('TESTE1REAL')">🧪 LIBERAR TESTE R$ 1,00 - 1 DIA</button>
-<button class="green" onclick="liberarRevendedoraDetalhe('MENSAL')">✅ LIBERAR MENSAL - 30 DIAS</button>
+<button class="green" style="background:#0284c7" onclick="liberarRevendedoraDetalhe('MENSAL')">✅ LIBERAR MENSAL - 30 DIAS</button>
 <button class="orange" onclick="liberarRevendedoraDetalhe('ANUAL')">📅 LIBERAR ANUAL - 365 DIAS</button>
 <button style="background:#db2777" onclick="liberarRevendedoraDetalhe('VITALICIO')">♾️ LIBERAR VITALÍCIO</button>
 <button class="red" onclick="bloquearRevendedoraDetalhe()">🔒 BLOQUEAR</button>
@@ -621,16 +621,35 @@ button.small{
 <button style="background:#16a34a;margin-top:6px" onclick="liberarComCodigo()">🔓 ATIVAR COM CÓDIGO</button>
 <p id="msgPlano" style="color:red"></p>
 </div>
-<button class="gray" style="margin-top:8px" onclick="mostrar('telaHome')">🏠 VOLTAR AO INÍCIO</button>
+<button class="gray" style="margin-top:8px" onclick="voltarParaHomeInicial()">🏠 VOLTAR AO INÍCIO</button>
 </div>
 
 <div id="telaPagamentoPlano" class="card hidden">
 <div style="text-align:center;font-size:44px">💙</div><h1 id="tituloPagamentoPlano">Pagamento PIX</h1><p id="subPagamentoPlano"></p>
-<div class="pix-box"><b>💰 PAGAR COM PIX - QUALQUER BANCO</b><br><div style="background:#fff;padding:12px;border-radius:12px;margin:10px 0;text-align:center;border:1px solid #e0f2fe"><b>👤 Recebedor:</b> JEFTE ALVES DA SILVA<br><b>💰 Valor:</b> <span id="valorPagamentoPlano" style="font-size:22px;font-weight:800;color:#16a34a"></span><br><small id="validadePagamentoPlano" style="color:#71717a"></small><br><small style="color:#0369a1;display:block;margin-top:4px">Ref.: <b id="refPagamentoPlano">-</b> • Status: <b id="statusPagamentoPlano">PENDENTE</b></small><br><br><b>🔑 PIX COPIA E COLA:</b><div class="pix-codigo" id="codigoPixPlano"></div></div><button style="background:#0284c7" onclick="copiarPixPlano()">📋 COPIAR CÓDIGO PIX</button><p id="msgPixPlano" style="color:#0284c7;font-weight:600"></p></div>
-<div class="box" style="text-align:left"><b>🔄 Confirmação via Mercado Pago + Make + Firestore:</b><br>1️⃣ Copie o código PIX e realize o pagamento no seu banco<br>2️⃣ O gateway notifica o <b>Make</b>, que atualiza seu plano no <b>Firestore</b><br>3️⃣ Clique em <b>CONSULTAR STATUS DO PLANO</b> para verificar e liberar automaticamente</div>
+<div class="pix-box">
+  <b>💰 PAGAR COM PIX - QUALQUER BANCO</b><br>
+  <div style="background:#fff;padding:12px;border-radius:12px;margin:10px 0;text-align:center;border:1px solid #e0f2fe">
+    <b>👤 Recebedor:</b> JEFTE ALVES DA SILVA<br>
+    <b>💰 Valor:</b> <span id="valorPagamentoPlano" style="font-size:22px;font-weight:800;color:#16a34a"></span><br>
+    <small id="validadePagamentoPlano" style="color:#71717a"></small><br>
+    <small style="color:#0369a1;display:block;margin-top:4px">Ref.: <b id="refPagamentoPlano">-</b> • Status: <b id="statusPagamentoPlano">PENDENTE</b></small>
+
+    <div id="boxQrCodePix" style="margin:14px auto 10px;display:flex;flex-direction:column;align-items:center;gap:6px">
+      <img id="imgQrCodePix" alt="QR Code PIX" style="width:190px;height:190px;border-radius:12px;border:1px solid #bae6fd;background:#fff;padding:8px">
+      <small style="color:#0369a1">Escaneie o QR Code no app do seu banco ou use o Copia e Cola abaixo</small>
+    </div>
+
+    <b>🔑 PIX COPIA E COLA:</b>
+    <div class="pix-codigo" id="codigoPixPlano"></div>
+  </div>
+  <button style="background:#0284c7" onclick="copiarPixPlano()">📋 COPIAR CÓDIGO PIX</button>
+  <p id="msgPixPlano" style="color:#0284c7;font-weight:600"></p>
+</div>
+<div class="box" style="text-align:left"><b>🔄 Confirmação via Mercado Pago + Make + Firestore:</b><br>1️⃣ Escaneie o QR Code ou copie o código PIX e realize o pagamento no seu banco<br>2️⃣ O gateway notifica o <b>Make</b>, que atualiza seu plano no <b>Firestore</b><br>3️⃣ Clique em <b>CONSULTAR STATUS DO PLANO</b> para verificar e liberar automaticamente</div>
 <button class="green" onclick="verificarStatusPagamentoNoFirestore()">🔄 CONSULTAR STATUS DO PLANO</button>
 <button class="green" style="background:#25D366;margin-top:8px" onclick="jaPagueiPlano()">📱 MANDA COMPROVANTE NO WHATSAPP</button>
 <button class="gray" style="margin-top:8px" onclick="mostrar('telaPlanos')">⬅ VOLTAR P/ PLANOS</button>
+<button class="gray" style="margin-top:8px" onclick="voltarParaHomeInicial()">🏠 VOLTAR PARA HOME INICIAL</button>
 </div>
 
 <div id="telaApp" class="card hidden">
@@ -644,13 +663,13 @@ button.small{
 
 <div id="secHomeApp"><h2>📦 Últimos Pedidos</h2><div id="listaHome"></div></div>
 
-<div id="secClientes" class="hidden"><h2>👥 Minhas Clientes</h2><button style="background:#16a34a" onclick="toggleFormCliente()">➕ NOVA CLIENTE</button><input id="buscaCliente" placeholder="🔍 Pesquisar cliente..." oninput="listar()" style="margin-top:10px"><div id="formCliente" class="hidden" style="background:#fafafa;border:1px solid #fbcfe8;padding:16px;border-radius:16px;margin:12px 0"><h3 id="tituloFormCliente">➕ Nova Cliente</h3><input id="nNome" placeholder="👤 Nome da cliente *"><input id="nFone" placeholder="📱 WhatsApp *"><input id="nEnd" placeholder="📍 Endereço / Bairro"><button class="green" onclick="adicionarCliente()">✅ SALVAR CLIENTE</button><button class="gray" style="margin-top:6px" onclick="fecharFormCliente()">❌ FECHAR</button></div><div id="listaClientes"></div><button class="gray" onclick="mostrarSecao('secHomeApp')">🏠 VOLTAR</button></div>
+<div id="secClientes" class="hidden"><h2>👥 Minhas Clientes</h2><button style="background:#16a34a" onclick="toggleFormCliente()">➕ NOVA CLIENTE</button><input id="buscaCliente" placeholder="🔍 Pesquisar cliente..." oninput="listar()" style="margin-top:10px"><div id="formCliente" class="hidden" style="background:#fafafa;border:1px solid #fbcfe8;padding:16px;border-radius:16px;margin:12px 0"><h3 id="tituloFormCliente">➕ Nova Cliente</h3><input id="nNome" placeholder="👤 Nome da cliente *"><input id="nFone" placeholder="📱 WhatsApp *"><input id="nEnd" placeholder="📍 Endereço / Bairro"><button class="green" onclick="adicionarCliente()">✅ SALVAR CLIENTE</button><button class="gray" style="margin-top:6px" onclick="fecharFormCliente()">❌ FECHAR</button></div><div id="listaClientes"></div><button class="gray" style="margin-top:8px" onclick="mostrarSecao('secHomeApp')">🏠 VOLTAR</button></div>
 
-<div id="secPedidos" class="hidden"><h2>📦 Todos os Pedidos</h2><div id="listaPedidos"></div><button class="gray" onclick="mostrarSecao('secHomeApp')">🏠 VOLTAR</button></div>
+<div id="secPedidos" class="hidden"><h2>📦 Todos os Pedidos</h2><div id="listaPedidos"></div><button class="gray" style="margin-top:8px" onclick="mostrarSecao('secHomeApp')">🏠 VOLTAR</button></div>
 
 <div id="secNovoPedido" class="hidden"><h2>➕ Novo Pedido</h2><label>👥 Cliente:</label><select id="pedCliente"></select><input id="pedProduto" placeholder="💄 O que ela pediu? Ex: Base Natura Una, Perfume Lily"><input id="pedValor" type="number" placeholder="💰 Valor R$ Ex: 89.90"><label style="font-size:13px;font-weight:600">📅 Data de entrega:</label><input id="pedDataEntrega" type="date"><label style="font-size:13px;font-weight:600">💰 Dia do pagamento:</label><input id="pedDataPagamento" type="date"><label style="font-size:13px;font-weight:600">🔢 Em quantas vezes?</label><select id="pedParcelas"><option value="1x">1x - À vista</option><option value="2x">2x</option><option value="3x">3x</option><option value="4x">4x</option><option value="5x">5x</option><option value="6x">6x</option></select><select id="pedPag"><option value="devendo">💸 Pagamento: DEVENDO / FIADO</option><option value="pago">✅ Pagamento: PAGO</option></select><input id="pedObs" placeholder="📝 Obs: entrega dia 10..."><button class="green" onclick="salvarPedido()">✅ SALVAR PEDIDO</button><button class="gray" style="margin-top:8px" onclick="mostrarSecao('secHomeApp')">🏠 VOLTAR</button></div>
 
-<div id="secCaixa" class="hidden"><h2>💰 Caixa</h2><div class="box"><b>💰 Total vendido:</b> <span id="cxTotal"></span><br><b>✅ Já recebido:</b> <span id="cxPago"></span><br><b>💸 Falta receber:</b> <span id="cxDevendo"></span></div><div id="listaCaixa"></div><button class="gray" onclick="mostrarSecao('secHomeApp')">🏠 VOLTAR</button></div>
+<div id="secCaixa" class="hidden"><h2>💰 Caixa</h2><div class="box"><b>💰 Total vendido:</b> <span id="cxTotal"></span><br><b>✅ Já recebido:</b> <span id="cxPago"></span><br><b>💸 Falta receber:</b> <span id="cxDevendo"></span></div><div id="listaCaixa"></div><button class="gray" style="margin-top:8px" onclick="mostrarSecao('secHomeApp')">🏠 VOLTAR</button></div>
 
 <div id="secPendentes" class="hidden"><div style="text-align:center"><div style="width:68px;height:68px;background:#ffedd5;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto">⏳</div><h2>⏳ Pagamentos Pendentes</h2><p style="color:#c2410c">Quem ainda não te pagou</p></div><div class="box" style="background:#fff7ed;border-color:#fed7aa;text-align:center"><b style="font-size:22px;color:#ea580c" id="pendenteTotalTxt">R$ 0,00</b><br><small>💸 Total a receber de clientes</small><br><small>👥 <span id="pendenteQtdTxt">0</span> clientes devendo</small></div><button class="orange" onclick="cobrarTodosPendentes()">💰 COBRAR TODO MUNDO DE UMA VEZ</button><div id="listaPendentes" style="margin-top:12px"></div><button class="gray" style="margin-top:10px" onclick="mostrarSecao('secHomeApp')">🏠 VOLTAR</button></div>
 
@@ -674,7 +693,7 @@ button.small{
 <input id="buscaCat" placeholder="🔍 Buscar catálogo... Ex: Natura" oninput="listarCatalogos()">
 <div id="listaCatalogos"></div>
 <div class="box" style="text-align:left"><b>💡 Como enviar?</b><br><small>1. Clique em <b style="color:#16a34a">Enviar no WhatsApp</b><br>2. Vai abrir direto o Compartilhar do celular<br>3. Escolhe WhatsApp > Escolhe a cliente lá dentro > PDF já vai junto!</small></div>
-<button class="gray" onclick="mostrarSecao('secHomeApp')">🏠 VOLTAR</button>
+<button class="gray" style="margin-top:8px" onclick="mostrarSecao('secHomeApp')">🏠 VOLTAR</button>
 </div>
 
 <div id="secDetalheCliente" class="hidden"><h2>👤 Detalhes da Cliente</h2><div style="text-align:center"><div style="width:76px;height:76px;border-radius:999px;background:#fdf2f8;border:1px solid #fbcfe8;display:flex;align-items:center;justify-content:center;font-size:38px;margin:0 auto">👤</div><h2 id="detNomeCliente" style="margin:8px 0 4px">-</h2><p id="detSubCliente" style="color:#71717a;font-size:12.5px"></p></div><div class="box" id="detInfoCliente" style="text-align:left"></div><div class="box" style="background:#f0fdf4;border-color:#bbf7d0;text-align:left"><b>💰 RESUMO DELA</b><br><b>🛍️ Total comprado:</b> <span id="detTotalCliente"></span><br><b>✅ Já pagou:</b> <span id="detPagoCliente"></span><br><b>💸 Tá devendo:</b> <span id="detDevendoCliente" style="color:#dc2626;font-weight:700"></span><br><b>📦 Qtd pedidos:</b> <span id="detQtdPedidos"></span></div><h3>📦 Pedidos dela</h3><div id="detPedidosCliente"></div><div style="display:flex;flex-direction:column;gap:8px;margin-top:10px"><button class="green" style="background:#25D366" onclick="whatsClienteDetalhe()">📱 CHAMAR NO WHATSAPP</button><button class="orange" onclick="cobrarClienteDetalhe()">💰 COBRAR TUDO QUE DEVE</button><button class="orange" onclick="editarClienteDetalhe()">✏️ EDITAR CLIENTE</button><button class="red" onclick="excluirClienteDetalhe()">🗑️ EXCLUIR CLIENTE</button></div><button class="gray" style="margin-top:10px" onclick="mostrarSecao('secClientes')">⬅ VOLTAR P/ CLIENTES</button></div>
@@ -688,7 +707,7 @@ button.small{
 <div id="listaPlanosAppSecao"></div>
 
 <div class="box" style="text-align:center"><b>🔄 Pagamento verificado via Make + Firestore</b><br><small>O plano só é liberado quando o Make atualiza seu status no Firestore.</small></div>
-<button class="gray" onclick="mostrarSecao('secHomeApp')">🏠 VOLTAR</button>
+<button class="gray" style="margin-top:8px" onclick="mostrarSecao('secHomeApp')">🏠 VOLTAR</button>
 </div>
 
 <div id="secComoUsar" class="hidden">
@@ -703,10 +722,10 @@ button.small{
   <b>4️⃣ Envie catálogos em 1 clique</b><br>
   <small>Em <b>Catálogos</b>, adicione o link (Drive/Canva) ou arquivo (PDF/imagem) e use <b>Enviar no WhatsApp</b> para compartilhar rapidamente com suas clientes.</small>
 </div>
-<button class="gray" onclick="mostrarSecao('secHomeApp')">🏠 VOLTAR</button>
+<button class="gray" style="margin-top:8px" onclick="mostrarSecao('secHomeApp')">🏠 VOLTAR</button>
 </div>
 
-<div id="secSuporte" class="hidden"><div style="text-align:center"><div style="width:68px;height:68px;background:#dcfce7;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto">💬</div><h2>Central de Suporte</h2><p>Estamos aqui pra te ajudar!</p></div><div class="box" style="background:#f0fdf4;border-color:#bbf7d0;text-align:center"><div style="font-size:34px">💄</div><b>RevendePro Suporte</b><br><small>⏰ Seg a Sáb • 8h às 20h<br>⚡ Resposta em até 2h<br>📧 contato@appnex.app.br</small><br><br><button class="green" style="background:#25D366" onclick="abrirWhatsSuporte()">📱 CHAMAR NO WHATSAPP AGORA</button><p style="margin-top:8px">📞 15 93500-4144</p></div><div class="box"><h3 style="margin-top:0">❓ Perguntas Frequentes</h3><b>1. Como cobrar uma cliente?</b><br><small>Vá em Clientes > clique na cliente > COBRAR ou use Pendentes. A mensagem já vai pronta!</small><br><br><b>2. Esqueci minha senha, e agora?</b><br><small>Na tela de login, toque em "Esqueci minha senha" e confirme seu e-mail e WhatsApp cadastrados.</small><br><br><b>3. Perdi meus dados se trocar de celular?</b><br><small>Não! É só entrar com seu e-mail e senha em qualquer celular.</small><br><br><b>4. Como funciona o Vitalício?</b><br><small>Você paga R$ 450 uma vez só e usa pra sempre, sem mensalidade.</small><br><br><b>5. Como enviar catálogo?</b><br><small>Vá em Catálogos > Enviar no WhatsApp > Escolha WhatsApp no Compartilhar.</small></div><div class="box"><h3 style="margin-top:0">🐛 Encontrou um erro?</h3><small>Print a tela e manda no WhatsApp que a gente arruma.</small><br><button class="orange" style="margin-top:8px" onclick="abrirWhatsSuporte()">📱 REPORTAR ERRO</button></div><button class="gray" onclick="mostrarSecao('secHomeApp')">🏠 VOLTAR</button></div>
+<div id="secSuporte" class="hidden"><div style="text-align:center"><div style="width:68px;height:68px;background:#dcfce7;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto">💬</div><h2>Central de Suporte</h2><p>Estamos aqui pra te ajudar!</p></div><div class="box" style="background:#f0fdf4;border-color:#bbf7d0;text-align:center"><div style="font-size:34px">💄</div><b>RevendePro Suporte</b><br><small>⏰ Seg a Sáb • 8h às 20h<br>⚡ Resposta em até 2h<br>📧 contato@appnex.app.br</small><br><br><button class="green" style="background:#25D366" onclick="abrirWhatsSuporte()">📱 CHAMAR NO WHATSAPP AGORA</button><p style="margin-top:8px">📞 15 93500-4144</p></div><div class="box"><h3 style="margin-top:0">❓ Perguntas Frequentes</h3><b>1. Como cobrar uma cliente?</b><br><small>Vá em Clientes > clique na cliente > COBRAR ou use Pendentes. A mensagem já vai pronta!</small><br><br><b>2. Esqueci minha senha, e agora?</b><br><small>Na tela de login, toque em "Esqueci minha senha" e confirme seu e-mail e WhatsApp cadastrados.</small><br><br><b>3. Perdi meus dados se trocar de celular?</b><br><small>Não! É só entrar com seu e-mail e senha em qualquer celular.</small><br><br><b>4. Como funciona o Vitalício?</b><br><small>Você paga R$ 450 uma vez só e usa pra sempre, sem mensalidade.</small><br><br><b>5. Como enviar catálogo?</b><br><small>Vá em Catálogos > Enviar no WhatsApp > Escolha WhatsApp no Compartilhar.</small></div><div class="box"><h3 style="margin-top:0">🐛 Encontrou um erro?</h3><small>Print a tela e manda no WhatsApp que a gente arruma.</small><br><button class="orange" style="margin-top:8px" onclick="abrirWhatsSuporte()">📱 REPORTAR ERRO</button></div><button class="gray" style="margin-top:8px" onclick="mostrarSecao('secHomeApp')">🏠 VOLTAR</button></div>
 
 <div id="secFeedback" class="hidden">
 <div style="text-align:center"><div style="width:68px;height:68px;background:#fffbeb;border:1px solid #fde68a;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto">⭐</div><h2>Enviar Feedback</h2><p>Sua opinião ajuda a deixar o RevendePro cada vez melhor</p></div>
@@ -723,7 +742,7 @@ button.small{
   <button class="green" style="background:#25D366;margin-top:8px" onclick="enviarFeedbackWhats()">📱 ENVIAR FEEDBACK NO WHATSAPP</button>
   <p id="msgFeedback" style="color:#16a34a;font-weight:600;margin-top:8px"></p>
 </div>
-<button class="gray" onclick="mostrarSecao('secHomeApp')">🏠 VOLTAR</button>
+<button class="gray" style="margin-top:8px" onclick="mostrarSecao('secHomeApp')">🏠 VOLTAR</button>
 </div>
 
 <div id="secQuemSomos" class="hidden">
@@ -735,7 +754,7 @@ button.small{
   <small>Criamos ferramentas práticas e acessíveis para empreendedores e autônomos do dia a dia.<br>
   📧 <b>contato@appnex.app.br</b> • 📱 <b>15 93500-4144</b></small>
 </div>
-<button class="gray" onclick="mostrarSecao('secHomeApp')">🏠 VOLTAR</button>
+<button class="gray" style="margin-top:8px" onclick="mostrarSecao('secHomeApp')">🏠 VOLTAR</button>
 </div>
 
 <div id="secTermos" class="hidden"><div style="text-align:center"><div style="width:68px;height:68px;background:#eff6ff;border:1px solid #dbeafe;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto">📄</div><h2>Termos e Privacidade</h2><p>RevendePro • Última atualização: 28/11/2026</p></div><div class="box" style="text-align:left"><b>1. O que é o RevendePro?</b><br><small>App para revendedoras de catálogo controlarem clientes, pedidos, fiado, datas de entrega e pagamento.</small><br><br><b>2. Plano Grátis e Teste Grátis</b><br><small>Você conta com 7 dias grátis para experimentar e também pode utilizar o Plano Grátis com limites (até 15 clientes, 20 pedidos e 2 catálogos). Para uso ilimitado, há opções como Teste R$ 1,00, Mensal (R$ 19,90/mês), Anual (R$ 190/ano) ou Vitalício (R$ 450 único).</small><br><br><b>3. Seus Dados e Privacidade</b><br><small>Seus dados e os das suas clientes ficam salvos na sua conta e só você tem acesso. Não vendemos nem compartilhamos seus dados comerciais com terceiros.</small><br><br><b>4. Pagamento</b><br><small>Pagamento via PIX com confirmação via Make + Firestore ou envio de comprovante pelo WhatsApp 15 93500-4144. Sem reembolso após liberação, exceto em caso de falha do app.</small><br><br><b>5. Cancelamento</b><br><small>Planos por período: você pode cancelar quando quiser, é só chamar no suporte. Plano Vitalício: acesso pra sempre.</small><br><br><b>6. Responsabilidade</b><br><small>O app é uma ferramenta de controle. A cobrança e o recebimento são de responsabilidade da revendedora.</small><br><br><b>7. Suporte</b><br><small>Dúvidas? WhatsApp 15 93500-4144 • contato@appnex.app.br • Seg a Sáb, 8h às 20h</small></div><div style="text-align:center"><small>Ao usar o RevendePro, você concorda com estes termos e políticas de privacidade.</small></div><button class="gray" style="margin-top:10px" onclick="mostrarSecao('secHomeApp')">🏠 VOLTAR</button></div>
@@ -745,11 +764,13 @@ button.small{
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, doc, setDoc, getDoc, getDocs, collection, addDoc, deleteDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
 const FONE_SUPORTE_EXIBICAO = "15 93500-4144";
 const FONE_SUPORTE_WA = "5515935004144";
-const MAKE_CRIAR_PIX_URL = "https://hook.eu1.make.com/joui6o556wq..."; // Cole aqui a URL completa do Webhook 'Criar pix' do Make
+const MAKE_CRIAR_PIX_URL = "COLE_AQUI_SUA_URL_COMPLETA_DO_WEBHOOK_MAKE";
+
 const PIX_TESTE_1_REAL = "00020126580014br.gov.bcb.pix0136e72ca7cb-2825-4134-bed9-bfc9090b549052040000530398654041.005802BR5920JEFTE ALVES DA SILVA6009Sao Paulo62230519daqr17274583454551163041A2B";
-const PIX_MENSAL = "00020126580014br.gov.bcb.pix0136e72ca7cb-2825-4134-bed9-bfc9090b5490520400005303986540519.905802BR5920JEFTE ALVES DA SILVA6009Sao Paulo62230519daqr17274583454551163048F4A";
+const PIX_MENSAL = "00020126580014br.gov.bcb.pix0136e72ca7cb-2825-4134-bed9-bfc9090b5490520400005303986540519.905802BR5920JEFTE ALVES DA SILVA6009Sao Paulo62230519daqr172745834551163048F4A";
 const PIX_ANUAL = "00020126580014br.gov.bcb.pix0136e72ca7cb-2825-4134-bed9-bfc9090b54905204000053039865406190.005802BR5920JEFTE ALVES DA SILVA6009Sao Paulo62230519daqr1727458345905476304BDC7";
 const PIX_VITALICIO = "00020126580014br.gov.bcb.pix0136e72ca7cb-2825-4134-bed9-bfc9090b54905204000053039865406450.005802BR5920JEFTE ALVES DA SILVA6009Sao Paulo62230519daqr172745834640621630410CE";
 
@@ -860,7 +881,14 @@ let VISIBILIDADE_GRATIS = {
 };
 
 const LIMITES_GRATIS = { clientes: 15, pedidos: 20, catalogos: 2 };
-const firebaseConfig = { apiKey: "AIzaSyAjuWRLU_XXaRAd5WeZM1znTm1Oeelx2Vw", authDomain: "manicurepro-cddfd.firebaseapp.com", projectId: "manicurepro-cddfd", storageBucket: "manicurepro-cddfd.firebasestorage.app", messagingSenderId: "465878522406", appId: "1:465878522406:web:f241e26237afb34ffee4e7" };
+const firebaseConfig = {
+  apiKey: "AIzaSyAjuWRLU_XXaRAd5WeZM1znTm1Oeelx2Vw",
+  authDomain: "manicurepro-cddfd.firebaseapp.com",
+  projectId: "manicurepro-cddfd",
+  storageBucket: "manicurepro-cddfd.firebasestorage.app",
+  messagingSenderId: "465878522406",
+  appId: "1:465878522406:web:f241e26237afb34ffee4e7"
+};
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 let usuarioAtual=null, clientes=[], pedidos=[], catalogos=[], planoPagamentoAtual='mensal', pagamentoIdAtual='', codigoAleatorioAtual='', codigoTipoAtual='MENSAL', filtroAdmin='todos', clienteDetalheId=null, editandoClienteId=null, emailRecuperacao='', emailBloquearAtual='', nomeBloquearAtual='', isAdminView=false, adminOriginal=null, revendedoraDetalheEmail='', revendedoraDetalhe=null;
@@ -868,6 +896,26 @@ let EMAIL_ADM = "jefaotransportetatui@gmail.com";
 
 function emailToId(e){return e.toLowerCase().trim().replace(/[^a-z0-9]/g,'_')}
 function fmt(v){return 'R$ '+(parseFloat(v)||0).toFixed(2).replace('.',',')}
+function atualizarQrCodePix(codigoPix){
+  let img = document.getElementById('imgQrCodePix');
+  if(!img) return;
+  let texto = (codigoPix || '').trim();
+  if(!texto){
+    img.removeAttribute('src');
+    return;
+  }
+  img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data=' + encodeURIComponent(texto);
+}
+function obterValorNumericoPlano(p){
+  if(!p) return 0;
+  let n = parseFloat(p.valorNum);
+  if(!isNaN(n)) return n;
+  if(typeof p.valor === 'string'){
+    let limpo = parseFloat(p.valor.replace(/[^\d,.-]/g,'').replace(',','.'));
+    if(!isNaN(limpo)) return limpo;
+  }
+  return 0;
+}
 function extrairPixResposta(data){
   if(!data || typeof data !== 'object') return '';
   return (
@@ -883,8 +931,8 @@ function extrairPixResposta(data){
 function normalizarPlanoObj(key, base, custom){
   let p = Object.assign({}, base, custom || {});
   p.key = key;
-  p.valorNum = parseFloat(p.valorNum);
-  if (isNaN(p.valorNum) || p.valorNum < 0) p.valorNum = base.valorNum;
+  let vn = obterValorNumericoPlano(p);
+  p.valorNum = vn > 0 || p.valorNum === 0 ? vn : base.valorNum;
   p.valor = fmt(p.valorNum);
   p.dias = parseInt(p.dias, 10);
   if (isNaN(p.dias) || p.dias < 0) p.dias = base.dias;
@@ -957,16 +1005,17 @@ function renderizarPlanosNasTelas(){
     let extraClass = p.destaque ? 'plano destaque' : 'plano';
     let extraStyle = (!p.destaque && k==='anual') ? 'border-color:#fed7aa' : '';
     let lis = (p.beneficios || []).map(b=>'<li>'+b+'</li>').join('');
+    let valNum = obterValorNumericoPlano(p);
     htmlTela += `
     <div class="${extraClass}" style="${extraStyle}">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
         <h2 style="margin:0">${p.tituloCurto || p.nome}</h2>
         <span class="badge ${p.badgeClass || 'badge-orange'}">${p.badgeTxt || ''}</span>
       </div>
-      <p style="font-size:26px;font-weight:800;color:${p.corValor || '#db2777'};text-align:left;margin:8px 0 4px">${fmt(p.valorNum)} <span style="font-size:13px;color:#71717a;font-weight:500">${p.periodoTxt || ''}</span></p>
+      <p style="font-size:26px;font-weight:800;color:${p.corValor || '#db2777'};text-align:left;margin:8px 0 4px">${fmt(valNum)} <span style="font-size:13px;color:#71717a;font-weight:500">${p.periodoTxt || ''}</span></p>
       <small style="color:${p.destaque?'#15803d':'#71717a'};${p.destaque?'font-weight:600;':''}display:block">${p.subtitulo || ''}</small>
       <ul class="plano-lista">${lis}</ul>
-      <button style="background:#0284c7" onclick="abrirPagamentoPlano('${p.key}')">💙 ASSINAR ${p.tituloCurto || p.nome} - PIX ${fmt(p.valorNum)}</button>
+      <button style="background:#0284c7" onclick="abrirPagamentoPlano('${p.key}')">💙 ASSINAR ${p.tituloCurto || p.nome} - PIX ${fmt(valNum)}</button>
     </div>`;
   });
   if(elTela) elTela.innerHTML = htmlTela || '<div class="box" style="text-align:center">Nenhum plano visível no momento.</div>';
@@ -992,12 +1041,13 @@ function renderizarPlanosNasTelas(){
     let extraClass = p.destaque ? 'plano destaque' : 'plano';
     let extraStyle = (!p.destaque && k==='anual') ? 'border-color:#fed7aa' : '';
     let lis = (p.beneficios || []).map(b=>'<li>'+b+'</li>').join('');
+    let valNum = obterValorNumericoPlano(p);
     htmlSec += `
     <div class="${extraClass}" style="${extraStyle}">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><h2>${p.tituloCurto || p.nome}</h2><span class="badge ${p.badgeClass || 'badge-orange'}">${p.badgeTxt || ''}</span></div>
-      <p style="font-size:26px;font-weight:800;color:${p.corValor || '#db2777'};text-align:left;margin:6px 0">${fmt(p.valorNum)} <span style="font-size:13px;color:#71717a;font-weight:500">${p.periodoTxt || ''}</span></p>
+      <p style="font-size:26px;font-weight:800;color:${p.corValor || '#db2777'};text-align:left;margin:6px 0">${fmt(valNum)} <span style="font-size:13px;color:#71717a;font-weight:500">${p.periodoTxt || ''}</span></p>
       <ul class="plano-lista">${lis}</ul>
-      <button style="background:#0284c7" onclick="abrirPagamentoPlano('${p.key}')">💙 QUERO O ${p.tituloCurto || p.nome} - PIX ${fmt(p.valorNum)}</button>
+      <button style="background:#0284c7" onclick="abrirPagamentoPlano('${p.key}')">💙 QUERO O ${p.tituloCurto || p.nome} - PIX ${fmt(valNum)}</button>
     </div>`;
   });
   if(elSec) elSec.innerHTML = htmlSec || '<div class="box" style="text-align:center">Nenhum plano disponível no momento.</div>';
@@ -1036,7 +1086,7 @@ function renderizarEditorPlanosAdmin(){
         </div>
         <div>
           <label style="font-size:11px;font-weight:700">VALOR (R$)</label>
-          <input id="admPlanoValor_${k}" type="number" step="0.01" min="0" value="${p.valorNum}">
+          <input id="admPlanoValor_${k}" type="number" step="0.01" min="0" value="${obterValorNumericoPlano(p)}">
         </div>
       </div>
       <div class="adm-plano-grid">
@@ -1063,7 +1113,7 @@ window.salvarConfigPlanosAdmin = async function(){
     let vis = document.getElementById('admPlanoVisivel_'+k)?.checked ?? true;
     let nomeEditado = (document.getElementById('admPlanoNome_'+k)?.value || base.tituloCurto || base.nome).trim();
     let valEditado = parseFloat(document.getElementById('admPlanoValor_'+k)?.value);
-    if(isNaN(valEditado) || valEditado < 0) valEditado = base.valorNum;
+    if(isNaN(valEditado) || valEditado < 0) valEditado = obterValorNumericoPlano(base);
     let diasEditado = parseInt(document.getElementById('admPlanoDias_'+k)?.value, 10);
     if(isNaN(diasEditado) || diasEditado < 0) diasEditado = base.dias;
     let periodoEditado = (document.getElementById('admPlanoPeriodo_'+k)?.value || '').trim();
@@ -1098,7 +1148,7 @@ window.salvarConfigPlanosAdmin = async function(){
 }
 
 function diasDesde(i){return Math.floor((Date.now()-parseInt(i))/(1000*60*60*24))}
-function fmtDataBR(d){if(!d) return '-';let x=d.split('-');return x[2]+'/'+x[1]+'/'+x[0];}
+function fmtDataBR(d){if(!d) return '-';let x=d.split('-');if(x.length<3) return d;return x[2]+'/'+x[1]+'/'+x[0];}
 function temPlanoPagoAtivo(u){if(!u) return false; if(u.bloqueado) return false; if(!u.planoLiberado) return false; if(u.planoTipo==='VITALICIO') return true; if(!u.planoValidade) return true; return Date.now() <= u.planoValidade;}
 function emPlanoGratis(u){if(!u || isAdminView) return false; if(u.bloqueado) return false; if(temPlanoPagoAtivo(u)) return false; if(u.planoTipo==='GRATIS') return true; return diasDesde(u.inicio||Date.now()) < 7;}
 function gerarCodigoPlano(tipo){let n=Math.floor(1000+Math.random()*9000);let L='ABCDEFGHJKMNPQRSTUVWXYZ';let l1=L[Math.floor(Math.random()*L.length)];let l2=L[Math.floor(Math.random()*L.length)];return tipo+'-'+n+l1+l2;}
@@ -1122,6 +1172,16 @@ function estaBloqueado(u){
   return false;
 }
 function verificarBloqueio(){if(!usuarioAtual) return false; if(isAdminView) return false; if(estaBloqueado(usuarioAtual)){ if(planoVencido(usuarioAtual) && !usuarioAtual.bloqueado){ usuarioAtual.planoLiberado=false; setDoc(doc(db,"revende_users",emailToId(usuarioAtual.email)),{planoLiberado:false},{merge:true}); } document.getElementById('nomePlano').innerText=usuarioAtual.nome; renderizarPlanosNasTelas(); mostrar('telaPlanos'); return true;} return false;}
+window.voltarParaHomeInicial=function(){
+  fecharMenuFlutuante();
+  if(usuarioAtual && !estaBloqueado(usuarioAtual)){
+    abrirApp(usuarioAtual.nome,usuarioAtual.whats,usuarioAtual.marca);
+  }else if(usuarioAtual && estaBloqueado(usuarioAtual)){
+    mostrar('telaHome');
+  }else{
+    mostrar('telaHome');
+  }
+}
 window.ativarPlanoGratis=async function(){
   if(!usuarioAtual){mostrar('telaCadastro');return;}
   usuarioAtual.planoLiberado=false;
@@ -1200,15 +1260,15 @@ async function listarPagamentosAdmin(){
   }
 }
 function valorEstimadoPlano(tipo){
-  if(tipo==='VITALICIO') return PLANOS.vitalicio?.valorNum ?? 450;
-  if(tipo==='ANUAL') return PLANOS.anual?.valorNum ?? 190;
-  if(tipo==='MENSAL') return PLANOS.mensal?.valorNum ?? 19.90;
-  if(tipo==='TESTE1REAL') return PLANOS.teste1real?.valorNum ?? 1.00;
+  if(tipo==='VITALICIO') return obterValorNumericoPlano(PLANOS.vitalicio) || 450;
+  if(tipo==='ANUAL') return obterValorNumericoPlano(PLANOS.anual) || 190;
+  if(tipo==='MENSAL') return obterValorNumericoPlano(PLANOS.mensal) || 19.90;
+  if(tipo==='TESTE1REAL') return obterValorNumericoPlano(PLANOS.teste1real) || 1.00;
   return 0;
 }
 window.listarClientesAdmin=async function(){
   renderizarEditorPlanosAdmin();
-  let s=await getDocs(collection(db,"revende_users"));let lista=[];s.forEach(d=>lista.push(d.data()));lista=lista.filter(c=>!c.isAdmin);let pagas=lista.filter(c=>c.planoLiberado && !planoVencido(c) && !c.bloqueado).length;let teste=lista.length-pagas;document.getElementById('admTotalUsers').innerText=lista.length;document.getElementById('admTotalPagas').innerText=pagas;document.getElementById('admTotalTeste').innerText=teste;document.getElementById('admFaturamento').innerText=fmt(lista.filter(c=>c.planoLiberado).reduce((sum,c)=>sum+valorEstimadoPlano(c.planoTipo),0));document.getElementById('admFaturamentoDet').innerText='Soma dos planos liberados';await listarPagamentosAdmin();let busca=(document.getElementById('buscaAdmin').value||'').toLowerCase();let html='';lista.forEach(c=>{let vencido=planoVencido(c);if(filtroAdmin==='pagas'&&(!c.planoLiberado||vencido||c.bloqueado)) return;if(filtroAdmin==='teste'&&(c.planoLiberado&&!vencido&&!c.bloqueado)) return;if(busca&&c.nome.toLowerCase().indexOf(busca)===-1&&c.email.toLowerCase().indexOf(busca)===-1) return;let dias=7-diasDesde(c.inicio||Date.now());let diasPlano=c.planoValidade?Math.ceil((c.planoValidade-Date.now())/(1000*60*60*24)):0;let statusTxt=c.bloqueado?'<span class="badge-red">🔒 BLOQUEADO</span>':c.planoLiberado&&!vencido?'<span class="badge-green">✅ PAGA - '+(c.planoTipo||'')+' - faltam '+Math.max(0,diasPlano)+' dias</span>':vencido?'<span class="badge-red">⏳ VENCIDO - '+(c.planoTipo||'')+'</span>':c.planoTipo==='GRATIS'?'<span class="badge-orange">🆓 GRÁTIS</span>':'<span class="badge-red">🔒 TESTE - faltam '+Math.max(0,dias)+' dias</span>';html+='<div class="cliente" style="cursor:pointer" onclick="abrirDetalheRevendedora(\''+c.email+'\')"><b>👤 '+c.nome+'</b> '+statusTxt+' <span style="float:right">👁️ Ver tudo ›</span><br><small>📱 '+(c.whats||'-')+'</small><br><small>📧 '+c.email+'</small><br><small>🏷️ '+(c.marca||'')+' | 📦 '+(c.planoTipo||'TESTE')+' | 📅 Vence: '+(c.planoValidade?new Date(c.planoValidade).toLocaleDateString('pt-BR'):'-')+'</small><br><div class="linha"><button class="small" style="background:#0284c7" onclick="event.stopPropagation();liberarClienteAdmin(\''+c.email+'\',\'TESTE1REAL\')">🧪 Teste R$ 1</button><button class="small green" onclick="event.stopPropagation();liberarClienteAdmin(\''+c.email+'\',\'MENSAL\')">✅ Mensal 30d</button><button class="small orange" onclick="event.stopPropagation();liberarClienteAdmin(\''+c.email+'\',\'ANUAL\')">📅 Anual 365d</button><button class="small" style="background:#db2777" onclick="event.stopPropagation();liberarClienteAdmin(\''+c.email+'\',\'VITALICIO\')">♾️ Vitalício</button></div><div class="linha"><button class="small" style="background:#25D366" onclick="event.stopPropagation();gerarEMandarCodigo(\''+c.email+'\',\''+(c.whats||'')+'\',\''+c.nome.replace(/\'/g,'')+'\')">📱 Mandar Código</button><button class="small red" onclick="event.stopPropagation();abrirModalBloquear(\''+c.email+'\',\''+c.nome.replace(/\'/g,'')+'\')">🔒 Bloquear</button><button class="small gray" onclick="event.stopPropagation();verComoRevendedora(\''+c.email+'\')">👁️ Ver como ela</button></div></div>';});document.getElementById('listaClientesAdmin').innerHTML=html||'<p>Nenhuma revendedora.</p>';}
+  let s=await getDocs(collection(db,"revende_users"));let lista=[];s.forEach(d=>lista.push(d.data()));lista=lista.filter(c=>!c.isAdmin);let pagas=lista.filter(c=>c.planoLiberado && !planoVencido(c) && !c.bloqueado).length;let teste=lista.length-pagas;document.getElementById('admTotalUsers').innerText=lista.length;document.getElementById('admTotalPagas').innerText=pagas;document.getElementById('admTotalTeste').innerText=teste;document.getElementById('admFaturamento').innerText=fmt(lista.filter(c=>c.planoLiberado).reduce((sum,c)=>sum+valorEstimadoPlano(c.planoTipo),0));document.getElementById('admFaturamentoDet').innerText='Soma dos planos liberados';await listarPagamentosAdmin();let busca=(document.getElementById('buscaAdmin').value||'').toLowerCase();let html='';lista.forEach(c=>{let vencido=planoVencido(c);if(filtroAdmin==='pagas'&&(!c.planoLiberado||vencido||c.bloqueado)) return;if(filtroAdmin==='teste'&&(c.planoLiberado&&!vencido&&!c.bloqueado)) return;if(busca&&c.nome.toLowerCase().indexOf(busca)===-1&&c.email.toLowerCase().indexOf(busca)===-1) return;let dias=7-diasDesde(c.inicio||Date.now());let diasPlano=c.planoValidade?Math.ceil((c.planoValidade-Date.now())/(1000*60*60*24)):0;let statusTxt=c.bloqueado?'<span class="badge-red">🔒 BLOQUEADO</span>':c.planoLiberado&&!vencido?'<span class="badge-green">✅ PAGA - '+(c.planoTipo||'')+' - faltam '+Math.max(0,diasPlano)+' dias</span>':vencido?'<span class="badge-red">⏳ VENCIDO - '+(c.planoTipo||'')+'</span>':c.planoTipo==='GRATIS'?'<span class="badge-orange">🆓 GRÁTIS</span>':'<span class="badge-red">🔒 TESTE - faltam '+Math.max(0,dias)+' dias</span>';html+='<div class="cliente" style="cursor:pointer" onclick="abrirDetalheRevendedora(\''+c.email+'\')"><b>👤 '+c.nome+'</b> '+statusTxt+' <span style="float:right">👁️ Ver tudo ›</span><br><small>📱 '+(c.whats||'-')+'</small><br><small>📧 '+c.email+'</small><br><small>🏷️ '+(c.marca||'')+' | 📦 '+(c.planoTipo||'TESTE')+' | 📅 Vence: '+(c.planoValidade?new Date(c.planoValidade).toLocaleDateString('pt-BR'):'-')+'</small><br><div class="linha"><button class="small" style="background:#0284c7" onclick="event.stopPropagation();liberarClienteAdmin(\''+c.email+'\',\'TESTE1REAL\')">🧪 Teste R$ 1</button><button class="small green" onclick="event.stopPropagation();liberarClienteAdmin(\''+c.email+'\',\'MENSAL\')">✅ Mensal 30d</button><button class="small orange" onclick="event.stopPropagation();liberarClienteAdmin(\''+c.email+'\',\'ANUAL\')">📅 Anual 365d</button><button class="small" style="background:#db2777" onclick="event.stopPropagation();liberarClienteAdmin(\''+c.email+'\',\'VITALICIO\')">♾️ Vitalício</button></div><div class="linha"><button class="small" style="background:#25D366" onclick="event.stopPropagation();gerarEMandarCodigo(\''+c.email+'\',\''+(c.whats||'')+'\',\''+c.nome.replace(/'/g,'')+'\')">📱 Mandar Código</button><button class="small red" onclick="event.stopPropagation();abrirModalBloquear(\''+c.email+'\',\''+c.nome.replace(/'/g,'')+'\')">🔒 Bloquear</button><button class="small gray" onclick="event.stopPropagation();verComoRevendedora(\''+c.email+'\')">👁️ Ver como ela</button></div></div>';});document.getElementById('listaClientesAdmin').innerHTML=html||'<p>Nenhuma revendedora.</p>';}
 window.liberarClienteAdmin=async function(email,tipo){tipo=tipo||'MENSAL';let ref=doc(db,"revende_users",emailToId(email));let planoCfg = Object.values(PLANOS).find(x=>x.tipo===tipo);let dias = tipo==='VITALICIO'?0:(planoCfg ? planoCfg.dias : (tipo==='ANUAL'?365:tipo==='TESTE1REAL'?1:30));let dados={planoLiberado:true,bloqueado:false,planoTipo:tipo,planoValidade:tipo==='VITALICIO'?null:Date.now()+dias*24*60*60*1000};await setDoc(ref,dados,{merge:true});await listarClientesAdmin();alert('Liberado '+tipo+'!');}
 window.liberarVitalicioAdmin=async function(email){await window.liberarClienteAdmin(email,'VITALICIO');}
 window.abrirModalBloquear=function(email,nome){emailBloquearAtual=email;nomeBloquearAtual=nome;document.getElementById('nomeBloquearTxt').innerText=nome;document.getElementById('modalBloquear').classList.remove('hidden');}
@@ -1237,66 +1297,87 @@ window.abrirPlanosApp=function(){document.getElementById('nomePlano').innerText=
 window.abrirPagamentoPlano=async function(tipo){
   planoPagamentoAtual=tipo;
   let p=PLANOS[tipo]; if(!p) return;
+  let valorNum = obterValorNumericoPlano(p);
+  let valorFmt = fmt(valorNum);
   pagamentoIdAtual = gerarPagamentoId(p.tipo);
-  document.getElementById('tituloPagamentoPlano').innerText='Pagamento - '+p.nome;
-  document.getElementById('subPagamentoPlano').innerText='Você escolheu: '+p.nome;
-  document.getElementById('valorPagamentoPlano').innerText=p.valor;
-  document.getElementById('validadePagamentoPlano').innerText=p.validadeTxt;
+  let pixInicial = p.pix || '';
+  document.getElementById('tituloPagamentoPlano').innerText='Pagamento - '+(p.tituloCurto || p.nome);
+  document.getElementById('subPagamentoPlano').innerText='Você escolheu: '+(p.tituloCurto || p.nome);
+  document.getElementById('valorPagamentoPlano').innerText=valorFmt;
+  document.getElementById('validadePagamentoPlano').innerText=p.validadeTxt || '';
   document.getElementById('refPagamentoPlano').innerText=pagamentoIdAtual;
   document.getElementById('statusPagamentoPlano').innerText='PENDENTE';
-  document.getElementById('codigoPixPlano').innerText=p.pix;
-  document.getElementById('msgPixPlano').innerText='Gerando cobrança PIX via Mercado Pago + Make + Firestore...';
+  document.getElementById('codigoPixPlano').innerText=pixInicial;
+  atualizarQrCodePix(pixInicial);
+  document.getElementById('msgPixPlano').innerText='Registrando cobrança PIX no Firestore...';
   mostrar('telaPagamentoPlano');
-  if(usuarioAtual){
-    let userDocId = emailToId(usuarioAtual.email);
-    usuarioAtual.planoEscolhido=p.nome;
+
+  if(!usuarioAtual || !usuarioAtual.email){
+    document.getElementById('msgPixPlano').innerText='⚠️ Faça login na sua conta para vincular e registrar o pagamento no banco.';
+    return;
+  }
+
+  let userDocId = emailToId(usuarioAtual.email);
+  usuarioAtual.planoEscolhido=p.nome;
+
+  try{
+    await setDoc(doc(db,"revende_users",userDocId),{
+      planoEscolhido:p.nome,
+      ultimoPagamentoId:pagamentoIdAtual
+    },{merge:true});
+
+    await setDoc(doc(db,"revende_pagamentos",pagamentoIdAtual),{
+      pagamentoId:pagamentoIdAtual,
+      userDocId:userDocId,
+      email:usuarioAtual.email,
+      nome:usuarioAtual.nome || '',
+      whats:usuarioAtual.whats || '',
+      planoTipo:p.tipo,
+      planoNome:p.nome,
+      valor:valorFmt,
+      valorNum:valorNum,
+      dias:p.dias,
+      status:'PENDENTE',
+      criadoEm:Date.now()
+    },{merge:true});
+
+    document.getElementById('msgPixPlano').innerText='✅ Cobrança registrada no Firestore (Ref: '+pagamentoIdAtual+').';
+  }catch(e){
+    console.error('Erro ao salvar pagamento no Firestore:', e);
+    document.getElementById('msgPixPlano').innerText='❌ Não registrou no banco: '+(e.code || e.message || 'verifique as regras do Firestore.');
+    alert('❌ Erro ao registrar no banco de dados: '+(e.message || e.code || e));
+    return;
+  }
+
+  if(MAKE_CRIAR_PIX_URL && MAKE_CRIAR_PIX_URL.startsWith('http') && !MAKE_CRIAR_PIX_URL.includes('...')){
     try{
-      await setDoc(doc(db,"revende_users",userDocId),{planoEscolhido:p.nome,ultimoPagamentoId:pagamentoIdAtual},{merge:true});
-      await setDoc(doc(db,"revende_pagamentos",pagamentoIdAtual),{
-        pagamentoId:pagamentoIdAtual,
-        userDocId:userDocId,
-        email:usuarioAtual.email,
-        nome:usuarioAtual.nome,
-        whats:usuarioAtual.whats||'',
-        planoTipo:p.tipo,
-        planoNome:p.nome,
-        valor:p.valor,
-        valorNum:p.valorNum,
-        dias:p.dias,
-        status:'PENDENTE',
-        criadoEm:Date.now()
-      },{merge:true});
+      let resp=await fetch(MAKE_CRIAR_PIX_URL,{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+          evento:'GERAR_PIX_MERCADO_PAGO',
+          pagamentoId:pagamentoIdAtual,
+          userDocId:userDocId,
+          email:usuarioAtual.email,
+          nome:usuarioAtual.nome,
+          whats:usuarioAtual.whats||'',
+          planoTipo:p.tipo,
+          planoNome:p.nome,
+          valor:valorFmt,
+          valorNum:valorNum,
+          dias:p.dias,
+          criadoEm:Date.now()
+        })
+      });
+      let data=await resp.json().catch(()=>({}));
+      let pixGerado=extrairPixResposta(data);
+      if(pixGerado){
+        document.getElementById('codigoPixPlano').innerText=pixGerado;
+        atualizarQrCodePix(pixGerado);
+        document.getElementById('msgPixPlano').innerText='✅ PIX gerado no Mercado Pago e salvo no banco. Pague e clique em CONSULTAR STATUS DO PLANO.';
+        return;
+      }
     }catch(e){}
-    if(MAKE_CRIAR_PIX_URL && !MAKE_CRIAR_PIX_URL.includes('...')){
-      try{
-        let resp=await fetch(MAKE_CRIAR_PIX_URL,{
-          method:'POST',
-          headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({
-            evento:'GERAR_PIX_MERCADO_PAGO',
-            pagamentoId:pagamentoIdAtual,
-            userDocId:userDocId,
-            email:usuarioAtual.email,
-            nome:usuarioAtual.nome,
-            whats:usuarioAtual.whats||'',
-            planoTipo:p.tipo,
-            planoNome:p.nome,
-            valor:p.valor,
-            valorNum:p.valorNum,
-            dias:p.dias,
-            criadoEm:Date.now()
-          })
-        });
-        let data=await resp.json().catch(()=>({}));
-        let pixGerado=extrairPixResposta(data);
-        if(pixGerado){
-          document.getElementById('codigoPixPlano').innerText=pixGerado;
-          document.getElementById('msgPixPlano').innerText='✅ PIX gerado no Mercado Pago. Pague e clique em CONSULTAR STATUS DO PLANO.';
-          return;
-        }
-      }catch(e){}
-    }
-    document.getElementById('msgPixPlano').innerText='Aguardando confirmação do PIX via Mercado Pago + Make + Firestore.';
   }
 }
 window.copiarPixPlano=function(){copiarTexto(document.getElementById('codigoPixPlano').innerText,'✅ Código PIX copiado! Agora cola no seu banco!');}
@@ -1459,9 +1540,9 @@ window.togglePagPedido=async function(id){let p=pedidos.find(x=>x._id===id);awai
 window.excluirPedido=async function(id){if(!confirm('Excluir pedido?'))return;await deleteDoc(doc(db,"revende_users",emailToId(usuarioAtual.email),"pedidos",id));await carregar()}
 window.cobrarCliente=async function(fone,nome,valor,produto){let p=pedidos.find(x=>x.clienteFone===fone&&x.produto===produto);let extra='';if(p){extra='\n📅 Entrega: '+fmtDataBR(p.dataEntrega)+'\n💰 Pagamento: '+fmtDataBR(p.dataPagamento)+'\n🔢 Parcelas: '+(p.parcelas||'1x');}let msg='Oi '+nome+'! 💄 Tudo bem? Passando pra lembrar do seu pedido: '+produto+' - '+fmt(valor)+extra+'\n💸 Consegue acertar pra mim? Obrigada! 💖';window.open('https://wa.me/55'+fone.replace(/\D/g,'')+'?text='+encodeURIComponent(msg),'_blank')}
 window.abrirApp=async function(n,w,m){if(verificarBloqueio()) return;document.getElementById('nomeUser').innerText=n;document.getElementById('whatsUser').innerText=w;document.getElementById('marcaUser').innerText=m;mostrar('telaApp');mostrarSecao('secHomeApp');await carregar()}
-window.atualizarPendentes=function(){let devendo=pedidos.filter(p=>p.pag!=='pago');let total=devendo.reduce((s,p)=>s+(parseFloat(p.valor)||0),0);let clientesDevendo=[...new Set(devendo.map(p=>p.clienteId))].length;document.getElementById('pendenteTotalTxt').innerText=fmt(total);document.getElementById('pendenteQtdTxt').innerText=clientesDevendo;let html='';[...devendo].reverse().forEach(p=>{html+='<div class="pedido" style="border-left:4px solid #f97316"><b>👤 '+p.clienteNome+'</b> - <span class="badge-red">💸 DEVENDO</span><br><small>💄 '+p.produto+' | 💰 '+fmt(p.valor)+' | 🔢 '+(p.parcelas||'1x')+'</small><br><small>📅 Entrega: '+fmtDataBR(p.dataEntrega)+' | 💰 Pagamento: '+fmtDataBR(p.dataPagamento)+'</small><br><div class="linha"><button class="small green" onclick="togglePagPedido(\''+p._id+'\');atualizarPendentes()">✅ Marcar como Pago</button><button class="small orange" onclick="cobrarCliente(\''+p.clienteFone+'\',\''+p.clienteNome+'\',\''+p.valor+'\',\''+p.produto+'\')">💰 Cobrar</button><button class="small" style="background:#db2777" onclick="abrirDetalheCliente(\''+p.clienteId+'\')">👁️ Ver Cliente</button></div></div>';});document.getElementById('listaPendentes').innerHTML=html||'<div class="box" style="text-align:center;background:#f0fdf4"><div style="font-size:36px">🎉</div><b>Ninguém te devendo!</b><br><small>Você recebeu tudo!</small></div>';}
+window.atualizarPendentes=function(){let devendo=pedidos.filter(p=>p.pag!=='pago');let total=devendo.reduce((s,p)=>s+(parseFloat(p.valor)||0),0);let clientesDevendo=[...new Set(devendo.map(p=>p.clienteId))].length;document.getElementById('pendenteTotalTxt').innerText=fmt(total);document.getElementById('pendenteQtdTxt').innerText=clientesDevendo;let html='';[...devendo].reverse().forEach(p=>{html+='<div class="pedido" style="border-left:4px solid #f97316"><b>👤 '+p.clienteNome+'</b> - <span class="badge-red">💸 DEVENDO</span><br><small>💄 '+p.produto+' | 💰 '+fmt(p.valor)+' | 🔢 '+(p.parcelas||'1x')+'</small><br><small>📅 Entrega: '+fmtDataBR(p.dataEntrega)+' | 💰 Pagamento: '+fmtDataBR(p.dataPagamento)+'</small><br><div class="linha"><button class="small green" onclick="togglePagPedido(\''+p._id+'\');atualizarPendentes()">✅ Marcar como Pago</button><button class="small orange" onclick="cobrarCliente(\''+p.clienteFone+'',''+p.clienteNome+'',''+p.valor+'',''+p.produto+'\')">💰 Cobrar</button><button class="small" style="background:#db2777" onclick="abrirDetalheCliente(\''+p.clienteId+'\')">👁️ Ver Cliente</button></div></div>';});document.getElementById('listaPendentes').innerHTML=html||'<div class="box" style="text-align:center;background:#f0fdf4"><div style="font-size:36px">🎉</div><b>Ninguém te devendo!</b><br><small>Você recebeu tudo!</small></div>';}
 window.cobrarTodosPendentes=function(){if(emPlanoGratis(usuarioAtual)){alert('🆓 Cobrança em lote é recurso dos planos pagos. No Plano Grátis você pode cobrar cada cliente individualmente ou assinar um plano!');mostrarSecao('secPlanoApp');return;}let devendo=pedidos.filter(p=>p.pag!=='pago');if(devendo.length===0){alert('Ninguém devendo! 🎉');return;}let total=devendo.reduce((s,p)=>s+(parseFloat(p.valor)||0),0);if(!confirm('Cobrar '+devendo.length+' pedidos pendentes? Total: '+fmt(total))) return;devendo.forEach((p,i)=>{setTimeout(()=>{let msg='Oi '+p.clienteNome+'! 💄 Lembrete: '+p.produto+' - '+fmt(p.valor)+' | 📅 Entrega: '+fmtDataBR(p.dataEntrega)+' | 💰 Pagamento: '+fmtDataBR(p.dataPagamento)+' | 🔢 '+(p.parcelas||'1x')+'\nConsegue acertar? Obrigada! 💖';window.open('https://wa.me/55'+p.clienteFone.replace(/\D/g,'')+'?text='+encodeURIComponent(msg),'_blank');},i*1200);});}
-function listar(){let busca=(document.getElementById('buscaCliente').value||'').toLowerCase();let total=0,pago=0,dev=0;pedidos.forEach(p=>{total+=parseFloat(p.valor)||0;if(p.pag==='pago')pago+=parseFloat(p.valor)||0;else dev+=parseFloat(p.valor)||0});document.getElementById('cxTotal').innerText=fmt(total);document.getElementById('cxPago').innerText=fmt(pago);document.getElementById('cxDevendo').innerText=fmt(dev);let htmlC='';clientes.filter(c=>!busca||c.nome.toLowerCase().includes(busca)).forEach(c=>{let totCliente=pedidos.filter(p=>p.clienteId===c._id).reduce((s,p)=>s+(parseFloat(p.valor)||0),0);let devCliente=pedidos.filter(p=>p.clienteId===c._id&&p.pag!=='pago').reduce((s,p)=>s+(parseFloat(p.valor)||0),0);htmlC+='<div class="cliente" style="cursor:pointer" onclick="abrirDetalheCliente(\''+c._id+'\')"><b>👤 '+c.nome+'</b> <span style="float:right">👁️ Ver tudo ›</span><br><small>📱 '+c.fone+' | 📍 '+(c.end||'-')+'</small><br><small>🛍️ Total: '+fmt(totCliente)+' | 💸 Devendo: <b style="color:#dc2626">'+fmt(devCliente)+'</b></small><br><div class="linha"><button class="small green" onclick="event.stopPropagation();cobrarCliente(\''+c.fone+'\',\''+c.nome+'\',\''+devCliente+'\',\'seus pedidos\')">💰 Cobrar</button><button class="small" style="background:#25D366" onclick="event.stopPropagation();window.open(\'https://wa.me/55'+c.fone.replace(/\D/g,'')+'?text='+encodeURIComponent('Oi '+c.nome+'! 💄')+'\')">📱 WhatsApp</button></div></div>'});document.getElementById('listaClientes').innerHTML=htmlC||'<p>Nenhuma cliente ainda.</p>';let sel=document.getElementById('pedCliente');sel.innerHTML='';clientes.forEach(c=>sel.innerHTML+='<option value="'+c._id+'">'+c.nome+'</option>');let htmlP='';[...pedidos].reverse().forEach(p=>{htmlP+='<div class="pedido"><b>👤 '+p.clienteNome+'</b> - <span class="'+(p.pag==='pago'?'badge-green':'badge-red')+'">'+(p.pag==='pago'?'✅ PAGO':'💸 DEVENDO')+'</span><br><small>💄 '+p.produto+' | 💰 '+fmt(p.valor)+' | 🔢 '+(p.parcelas||'1x')+'</small><br><small>📅 Entrega: '+fmtDataBR(p.dataEntrega)+' | 💰 Pagamento: '+fmtDataBR(p.dataPagamento)+'</small><br><small>📝 '+(p.obs||'')+'</small><br><div class="linha"><button class="small green" onclick="togglePagPedido(\''+p._id+'\')">'+(p.pag==='pago'?'Marcar Devendo':'Marcar Pago')+'</button><button class="small orange" onclick="cobrarCliente(\''+p.clienteFone+'\',\''+p.clienteNome+'\',\''+p.valor+'\',\''+p.produto+'\')">💰 Cobrar</button><button class="small red" onclick="excluirPedido(\''+p._id+'\')">🗑️</button></div></div>'});document.getElementById('listaPedidos').innerHTML=htmlP||'<p>Nenhum pedido ainda.</p>';document.getElementById('listaHome').innerHTML=htmlP||'<p>Nenhum pedido ainda.</p>';document.getElementById('listaCaixa').innerHTML=htmlP||'<p>Nada ainda.</p>';if(!document.getElementById('secPendentes').classList.contains('hidden')) atualizarPendentes();}
+function listar(){let busca=(document.getElementById('buscaCliente').value||'').toLowerCase();let total=0,pago=0,dev=0;pedidos.forEach(p=>{total+=parseFloat(p.valor)||0;if(p.pag==='pago')pago+=parseFloat(p.valor)||0;else dev+=parseFloat(p.valor)||0});document.getElementById('cxTotal').innerText=fmt(total);document.getElementById('cxPago').innerText=fmt(pago);document.getElementById('cxDevendo').innerText=fmt(dev);let htmlC='';clientes.filter(c=>!busca||c.nome.toLowerCase().includes(busca)).forEach(c=>{let totCliente=pedidos.filter(p=>p.clienteId===c._id).reduce((s,p)=>s+(parseFloat(p.valor)||0),0);let devCliente=pedidos.filter(p=>p.clienteId===c._id&&p.pag!=='pago').reduce((s,p)=>s+(parseFloat(p.valor)||0),0);htmlC+='<div class="cliente" style="cursor:pointer" onclick="abrirDetalheCliente(\''+c._id+'\')"><b>👤 '+c.nome+'</b> <span style="float:right">👁️ Ver tudo ›</span><br><small>📱 '+c.fone+' | 📍 '+(c.end||'-')+'</small><br><small>🛍️ Total: '+fmt(totCliente)+' | 💸 Devendo: <b style="color:#dc2626">'+fmt(devCliente)+'</b></small><br><div class="linha"><button class="small green" onclick="event.stopPropagation();cobrarCliente(\''+c.fone+'\',\''+c.nome+'\',\''+devCliente+'\',\'seus pedidos\')">💰 Cobrar</button><button class="small" style="background:#25D366" onclick="event.stopPropagation();window.open(\'https://wa.me/55'+c.fone.replace(/\D/g,'')+'?text=\'+encodeURIComponent(\'Oi '+c.nome+'! 💄\'))">📱 WhatsApp</button></div></div>'});document.getElementById('listaClientes').innerHTML=htmlC||'<p>Nenhuma cliente ainda.</p>';let sel=document.getElementById('pedCliente');sel.innerHTML='';clientes.forEach(c=>sel.innerHTML+='<option value="'+c._id+'">'+c.nome+'</option>');let htmlP='';[...pedidos].reverse().forEach(p=>{htmlP+='<div class="pedido"><b>👤 '+p.clienteNome+'</b> - <span class="'+(p.pag==='pago'?'badge-green':'badge-red')+'">'+(p.pag==='pago'?'✅ PAGO':'💸 DEVENDO')+'</span><br><small>💄 '+p.produto+' | 💰 '+fmt(p.valor)+' | 🔢 '+(p.parcelas||'1x')+'</small><br><small>📅 Entrega: '+fmtDataBR(p.dataEntrega)+' | 💰 Pagamento: '+fmtDataBR(p.dataPagamento)+'</small><br><small>📝 '+(p.obs||'')+'</small><br><div class="linha"><button class="small green" onclick="togglePagPedido(\''+p._id+'\')">'+(p.pag==='pago'?'Marcar Devendo':'Marcar Pago')+'</button><button class="small orange" onclick="cobrarCliente(\''+p.clienteFone+'\',\''+p.clienteNome+'\',\''+p.valor+'\',\''+p.produto+'\')">💰 Cobrar</button><button class="small red" onclick="excluirPedido(\''+p._id+'\')">🗑️</button></div></div>'});document.getElementById('listaPedidos').innerHTML=htmlP||'<p>Nenhum pedido ainda.</p>';document.getElementById('listaHome').innerHTML=htmlP||'<p>Nenhum pedido ainda.</p>';document.getElementById('listaCaixa').innerHTML=htmlP||'<p>Nada ainda.</p>';if(!document.getElementById('secPendentes').classList.contains('hidden')) atualizarPendentes();}
 window.listar=listar;
 document.getElementById('cadSenhaConfirm').addEventListener('input',function(){let s=document.getElementById('cadSenha').value;let sc=this.value;let msg=document.getElementById('msgSenhaConfirm');if(!sc){msg.innerText='';this.style.border='1px solid #e4e4e7';return;}if(s===sc){msg.innerText='✅ Senhas iguais!';msg.style.color='green';this.style.border='2px solid green';}else{msg.innerText='❌ Senhas diferentes';msg.style.color='red';this.style.border='2px solid red';}});
 carregarConfigPlanos();
