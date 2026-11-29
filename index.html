@@ -767,7 +767,7 @@ import { getFirestore, doc, setDoc, getDoc, getDocs, collection, addDoc, deleteD
 
 const FONE_SUPORTE_EXIBICAO = "15 93500-4144";
 const FONE_SUPORTE_WA = "5515935004144";
-const MAKE_CRIAR_PIX_URL = "COLE_AQUI_SUA_URL_COMPLETA_DO_WEBHOOK_MAKE";
+const MAKE_CRIAR_PIX_URL = "COLE_AQUI_A_URL_DO_WEBHOOK_CRIAR_PIX_NO_MAKE";
 
 const PIX_TESTE_1_REAL = "00020126580014br.gov.bcb.pix0136e72ca7cb-2825-4134-bed9-bfc9090b549052040000530398654041.005802BR5920JEFTE ALVES DA SILVA6009Sao Paulo62230519daqr17274583454551163041A2B";
 const PIX_MENSAL = "00020126580014br.gov.bcb.pix0136e72ca7cb-2825-4134-bed9-bfc9090b5490520400005303986540519.905802BR5920JEFTE ALVES DA SILVA6009Sao Paulo62230519daqr172745834551163048F4A";
@@ -896,9 +896,16 @@ let EMAIL_ADM = "jefaotransportetatui@gmail.com";
 
 function emailToId(e){return e.toLowerCase().trim().replace(/[^a-z0-9]/g,'_')}
 function fmt(v){return 'R$ '+(parseFloat(v)||0).toFixed(2).replace('.',',')}
-function atualizarQrCodePix(codigoPix){
+function atualizarQrCodePix(codigoPix, qrBase64 = ""){
   let img = document.getElementById('imgQrCodePix');
   if(!img) return;
+  let base64Limpo = (qrBase64 || '').trim();
+  if(base64Limpo){
+    img.src = base64Limpo.startsWith('data:image')
+      ? base64Limpo
+      : 'data:image/png;base64,' + base64Limpo;
+    return;
+  }
   let texto = (codigoPix || '').trim();
   if(!texto){
     img.removeAttribute('src');
@@ -917,16 +924,33 @@ function obterValorNumericoPlano(p){
   return 0;
 }
 function extrairPixResposta(data){
-  if(!data || typeof data !== 'object') return '';
-  return (
+  if(!data || typeof data !== 'object') return { qrCode: '', qrBase64: '', mpPaymentId: '' };
+  let tx =
+    (data.point_of_interaction && data.point_of_interaction.transaction_data) ||
+    (data.data && data.data.point_of_interaction && data.data.point_of_interaction.transaction_data) ||
+    {};
+
+  let qrCode = (
     data.qr_code ||
     data.pixCopiaECola ||
     data.codigoPix ||
     data.qrCode ||
-    (data.data && (data.data.qr_code || data.data.pixCopiaECola || (data.data.point_of_interaction && data.data.point_of_interaction.transaction_data && data.data.point_of_interaction.transaction_data.qr_code))) ||
-    (data.point_of_interaction && data.point_of_interaction.transaction_data && data.point_of_interaction.transaction_data.qr_code) ||
+    (data.data && data.data.qr_code) ||
+    tx.qr_code ||
     ''
-  );
+  ).trim();
+
+  let qrBase64 = (
+    data.qr_code_base64 ||
+    data.qrCodeBase64 ||
+    (data.data && data.data.qr_code_base64) ||
+    tx.qr_code_base64 ||
+    ''
+  ).trim();
+
+  let mpPaymentId = String(data.mpPaymentId || data.id || (data.data && data.data.id) || '').trim();
+
+  return { qrCode, qrBase64, mpPaymentId };
 }
 function normalizarPlanoObj(key, base, custom){
   let p = Object.assign({}, base, custom || {});
@@ -1300,19 +1324,19 @@ window.abrirPagamentoPlano=async function(tipo){
   let valorNum = obterValorNumericoPlano(p);
   let valorFmt = fmt(valorNum);
   pagamentoIdAtual = gerarPagamentoId(p.tipo);
-  let pixInicial = p.pix || '';
   document.getElementById('tituloPagamentoPlano').innerText='Pagamento - '+(p.tituloCurto || p.nome);
   document.getElementById('subPagamentoPlano').innerText='Você escolheu: '+(p.tituloCurto || p.nome);
   document.getElementById('valorPagamentoPlano').innerText=valorFmt;
   document.getElementById('validadePagamentoPlano').innerText=p.validadeTxt || '';
   document.getElementById('refPagamentoPlano').innerText=pagamentoIdAtual;
   document.getElementById('statusPagamentoPlano').innerText='PENDENTE';
-  document.getElementById('codigoPixPlano').innerText=pixInicial;
-  atualizarQrCodePix(pixInicial);
+  document.getElementById('codigoPixPlano').innerText='Gerando código PIX dinâmico...';
+  atualizarQrCodePix('');
   document.getElementById('msgPixPlano').innerText='Registrando cobrança PIX no Firestore...';
   mostrar('telaPagamentoPlano');
 
   if(!usuarioAtual || !usuarioAtual.email){
+    document.getElementById('codigoPixPlano').innerText='';
     document.getElementById('msgPixPlano').innerText='⚠️ Faça login na sua conta para vincular e registrar o pagamento no banco.';
     return;
   }
@@ -1344,13 +1368,15 @@ window.abrirPagamentoPlano=async function(tipo){
     document.getElementById('msgPixPlano').innerText='✅ Cobrança registrada no Firestore (Ref: '+pagamentoIdAtual+').';
   }catch(e){
     console.error('Erro ao salvar pagamento no Firestore:', e);
+    document.getElementById('codigoPixPlano').innerText='';
     document.getElementById('msgPixPlano').innerText='❌ Não registrou no banco: '+(e.code || e.message || 'verifique as regras do Firestore.');
     alert('❌ Erro ao registrar no banco de dados: '+(e.message || e.code || e));
     return;
   }
 
-  if(MAKE_CRIAR_PIX_URL && MAKE_CRIAR_PIX_URL.startsWith('http') && !MAKE_CRIAR_PIX_URL.includes('...')){
+  if(MAKE_CRIAR_PIX_URL && MAKE_CRIAR_PIX_URL.startsWith('http') && !MAKE_CRIAR_PIX_URL.includes('COLE_AQUI')){
     try{
+      document.getElementById('msgPixPlano').innerText='⏳ Gerando PIX dinâmico na API do Mercado Pago...';
       let resp=await fetch(MAKE_CRIAR_PIX_URL,{
         method:'POST',
         headers:{'Content-Type':'application/json'},
@@ -1359,7 +1385,7 @@ window.abrirPagamentoPlano=async function(tipo){
           pagamentoId:pagamentoIdAtual,
           userDocId:userDocId,
           email:usuarioAtual.email,
-          nome:usuarioAtual.nome,
+          nome:usuarioAtual.nome || '',
           whats:usuarioAtual.whats||'',
           planoTipo:p.tipo,
           planoNome:p.nome,
@@ -1370,14 +1396,27 @@ window.abrirPagamentoPlano=async function(tipo){
         })
       });
       let data=await resp.json().catch(()=>({}));
-      let pixGerado=extrairPixResposta(data);
-      if(pixGerado){
-        document.getElementById('codigoPixPlano').innerText=pixGerado;
-        atualizarQrCodePix(pixGerado);
-        document.getElementById('msgPixPlano').innerText='✅ PIX gerado no Mercado Pago e salvo no banco. Pague e clique em CONSULTAR STATUS DO PLANO.';
+      let pixInfo=extrairPixResposta(data);
+      if(pixInfo.qrCode){
+        document.getElementById('codigoPixPlano').innerText=pixInfo.qrCode;
+        atualizarQrCodePix(pixInfo.qrCode, pixInfo.qrBase64);
+        if(pixInfo.mpPaymentId){
+          await setDoc(doc(db,"revende_pagamentos",pagamentoIdAtual),{
+            mpPaymentId:pixInfo.mpPaymentId
+          },{merge:true});
+        }
+        document.getElementById('msgPixPlano').innerText='✅ PIX dinâmico gerado no Mercado Pago e salvo no banco. Pague e clique em CONSULTAR STATUS DO PLANO.';
         return;
       }
-    }catch(e){}
+      document.getElementById('codigoPixPlano').innerText='';
+      document.getElementById('msgPixPlano').innerText='⚠️ O Make respondeu sem qr_code. Confira o módulo Webhook response.';
+    }catch(e){
+      document.getElementById('codigoPixPlano').innerText='';
+      document.getElementById('msgPixPlano').innerText='⚠️ Falha ao comunicar com o Make para gerar o PIX dinâmico. Tente novamente.';
+    }
+  }else{
+    document.getElementById('codigoPixPlano').innerText='';
+    document.getElementById('msgPixPlano').innerText='⚠️ Cole a URL do webhook do Make em MAKE_CRIAR_PIX_URL no index.html.';
   }
 }
 window.copiarPixPlano=function(){copiarTexto(document.getElementById('codigoPixPlano').innerText,'✅ Código PIX copiado! Agora cola no seu banco!');}
