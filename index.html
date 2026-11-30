@@ -583,7 +583,7 @@ button.small{
 </div>
 
 <div class="box" style="background:#f0f9ff;border-color:#bae6fd;text-align:left"><b>💳 Pagamentos / Status no Firestore</b><br><small style="color:#0369a1">Acompanhe cobranças pendentes e confirmadas via Make + Firestore</small><div id="listaPagamentosAdmin" style="margin-top:8px"></div></div>
-<div class="box" style="background:#fffbeb;border-color:#fde68a;text-align:center"><b>🎲 Gerador de Código</b><br><small>Escolha o plano e gere o código pra liberar a cliente</small><br><select id="tipoCodigoGerador" style="margin-top:8px"><option value="TESTE1REAL">🧪 TESTE R$ 1,00 - R$ 1,00 - 1 dia</option><option value="MENSAL">📅 MENSAL - R$ 19,90 - 30 dias</option><option value="ANUAL">📅 ANUAL - R$ 199,00 - 365 dias</option><option value="VITALICIO">♾️ VITALICIO - R$ 450,00 - Pra sempre</option></select><input id="whatsCodigoGerador" placeholder="📱 WhatsApp da cliente pra mandar o código (ex: 15935004144)"><button style="background:#f97316;margin-top:8px" onclick="gerarCodigoAleatorio()">🎲 GERAR CÓDIGO</button><div id="boxCodigoAleatorio" style="display:none;margin-top:12px;background:#fff;padding:14px;border-radius:14px;border:1px solid #fde68a"><span>Seu código:</span><br><span id="codigoAleatorioTxt" style="font-size:26px;font-weight:800;color:#db2777">-</span><br><br><button class="small green" onclick="copiarCodigoAleatorio()">📋 COPIAR</button> <button class="small" style="background:#25D366" onclick="mandarCodigoWhatsGerador()">📱 MANDA CÓDIGO PELO WHATSAPP</button></div></div>
+<div class="box" style="background:#fffbeb;border-color:#fde68a;text-align:center"><b>🎲 Gerador de Código</b><br><small>Escolha o plano e gere o código pra liberar a cliente</small><br><select id="tipoCodigoGerador" style="margin-top:8px"><option value="TESTE1REAL">TESTE R$ 1,00 - R$ 1,00 - 1 dia</option><option value="MENSAL">MENSAL - R$ 19,90 - 30 dias</option><option value="ANUAL">ANUAL - R$ 199,00 - 365 dias</option><option value="VITALICIO">VITALICIO - R$ 450,00 - Pra sempre</option></select><input id="whatsCodigoGerador" placeholder="📱 WhatsApp da cliente pra mandar o código (ex: 15935004144)"><button style="background:#f97316;margin-top:8px" onclick="gerarCodigoAleatorio()">🎲 GERAR CÓDIGO</button><div id="boxCodigoAleatorio" style="display:none;margin-top:12px;background:#fff;padding:14px;border-radius:14px;border:1px solid #fde68a"><span>Seu código:</span><br><span id="codigoAleatorioTxt" style="font-size:26px;font-weight:800;color:#db2777">-</span><br><br><button class="small green" onclick="copiarCodigoAleatorio()">📋 COPIAR</button> <button class="small" style="background:#25D366" onclick="mandarCodigoWhatsGerador()">📱 MANDA CÓDIGO PELO WHATSAPP</button></div></div>
 <div class="box"><b>🔍 Buscar Revendedora</b><input id="buscaAdmin" placeholder="🔍 Nome ou e-mail..." oninput="listarClientesAdmin()"><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button class="small gray" onclick="filtroAdmin='todos';listarClientesAdmin()">Todos</button><button class="small green" onclick="filtroAdmin='pagas';listarClientesAdmin()">✅ Pagas</button><button class="small orange" onclick="filtroAdmin='teste';listarClientesAdmin()">🔒 Teste</button></div></div>
 <div id="listaClientesAdmin"></div>
 <button class="gray" style="margin-top:10px" onclick="mostrar('telaHome')">🏠 VOLTAR</button>
@@ -596,10 +596,10 @@ button.small{
 <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
 <button class="green" style="background:#25D366" onclick="whatsRevendedoraDetalhe()">📱 CHAMAR ELA NO WHATSAPP</button>
 <button class="orange" onclick="mandarCodigoRevendedoraDetalhe()">📱 MANDAR CÓDIGO PELO WHATSAPP</button>
-<button class="green" style="background:#0284c7" onclick="liberarRevendedoraDetalhe('TESTE1REAL')">🧪 LIBERAR TESTE R$ 1,00 - 1 DIA</button>
-<button class="green" style="background:#0284c7" onclick="liberarRevendedoraDetalhe('MENSAL')">✅ LIBERAR MENSAL - 30 DIAS</button>
-<button class="orange" onclick="liberarRevendedoraDetalhe('ANUAL')">📅 LIBERAR ANUAL - 365 DIAS</button>
-<button style="background:#db2777" onclick="liberarRevendedoraDetalhe('VITALICIO')">♾️ LIBERAR VITALÍCIO</button>
+<button class="green" style="background:#0284c7" onclick="liberarRevendedoraDetalhe('TESTE1REAL')">LIBERAR TESTE R$ 1,00 - 1 DIA</button>
+<button class="green" style="background:#0284c7" onclick="liberarRevendedoraDetalhe('MENSAL')">LIBERAR MENSAL - 30 DIAS</button>
+<button class="orange" onclick="liberarRevendedoraDetalhe('ANUAL')">LIBERAR ANUAL - 365 DIAS</button>
+<button style="background:#db2777" onclick="liberarRevendedoraDetalhe('VITALICIO')">LIBERAR VITALÍCIO</button>
 <button class="red" onclick="bloquearRevendedoraDetalhe()">🔒 BLOQUEAR</button>
 <button class="gray" onclick="verComoRevendedoraDetalhe()">👁️ VER COMO ELA</button>
 </div>
@@ -792,8 +792,8 @@ const PIX_VITALICIO = "00020126580014br.gov.bcb.pix0136e72ca7cb-2825-4134-bed9-b
 const PLANOS_PADRAO = {
   teste1real: {
     key: "teste1real",
-    nome: "🧪 TESTE R$ 1,00",
-    tituloCurto: "🧪 Teste R$ 1,00",
+    nome: "TESTE R$ 1,00",
+    tituloCurto: "Teste R$ 1,00",
     tipo: "TESTE1REAL",
     valorNum: 1.00,
     periodoTxt: "/ teste",
@@ -802,21 +802,21 @@ const PLANOS_PADRAO = {
     corValor: "#0284c7",
     subtitulo: "Ótimo para testar o fluxo completo de PIX + Make + Firestore por R$ 1,00.",
     beneficios: [
-      "✅ Clientes, pedidos e catálogos liberados durante o teste",
-      "✅ Testa cobrança no WhatsApp e confirmação automática",
-      "⏳ Válido por 1 dia corrido"
+      "Clientes, pedidos e catálogos liberados durante o teste",
+      "Testa cobrança no WhatsApp e confirmação automática",
+      "Válido por 1 dia corrido"
     ],
     pix: PIX_TESTE_1_REAL,
     checkoutUrl: LINK_MP_1_REAL,
     dias: 1,
-    validadeTxt: "⏳ Vale por 1 dia",
+    validadeTxt: "Vale por 1 dia",
     visivel: true,
     destaque: false
   },
   mensal: {
     key: "mensal",
-    nome: "📅 MENSAL - R$ 19,90",
-    tituloCurto: "📅 Mensal",
+    nome: "MENSAL - R$ 19,90",
+    tituloCurto: "Mensal",
     tipo: "MENSAL",
     valorNum: 19.90,
     periodoTxt: "/ mês",
@@ -825,22 +825,22 @@ const PLANOS_PADRAO = {
     corValor: "#db2777",
     subtitulo: "Ideal para testar e acompanhar ciclo a ciclo sem compromisso longo.",
     beneficios: [
-      "✅ Clientes e pedidos ilimitados",
-      "✅ Cobrança individual e em lote no WhatsApp",
-      "✅ Catálogos (PDF ou link) ilimitados",
-      "⏳ Renovação a cada 30 dias via PIX"
+      "Clientes e pedidos ilimitados",
+      "Cobrança individual e em lote no WhatsApp",
+      "Catálogos (PDF ou link) ilimitados",
+      "Renovação a cada 30 dias via PIX"
     ],
     pix: PIX_MENSAL,
     checkoutUrl: LINK_MP_MENSAL,
     dias: 30,
-    validadeTxt: "⏳ Vale por 30 dias",
+    validadeTxt: "Vale por 30 dias",
     visivel: true,
     destaque: false
   },
   anual: {
     key: "anual",
-    nome: "📅 ANUAL - R$ 199,00",
-    tituloCurto: "📅 Anual",
+    nome: "ANUAL - R$ 199,00",
+    tituloCurto: "Anual",
     tipo: "ANUAL",
     valorNum: 199.00,
     periodoTxt: "/ ano",
@@ -849,41 +849,49 @@ const PLANOS_PADRAO = {
     corValor: "#ea580c",
     subtitulo: "Acesso completo por 12 meses sem preocupação mensal.",
     beneficios: [
-      "✅ Tudo do plano Mensal completo",
-      "✅ 365 dias de acesso contínuo sem se preocupar todo mês",
-      "✅ Suporte direto via WhatsApp em horário comercial"
+      "Tudo do plano Mensal completo",
+      "365 dias de acesso contínuo sem se preocupar todo mês",
+      "Suporte direto via WhatsApp em horário comercial"
     ],
     pix: PIX_ANUAL,
     checkoutUrl: LINK_MP_ANUAL,
     dias: 365,
-    validadeTxt: "⏳ Vale por 365 dias (1 ano)",
+    validadeTxt: "Vale por 365 dias (1 ano)",
     visivel: true,
     destaque: false
   },
   vitalicio: {
     key: "vitalicio",
-    nome: "♾️ VITALÍCIO - R$ 450,00",
-    tituloCurto: "♾️ Vitalício",
+    nome: "VITALÍCIO - R$ 450,00",
+    tituloCurto: "Vitalício",
     tipo: "VITALICIO",
     valorNum: 450.00,
     periodoTxt: "pagamento único",
-    badgeTxt: "⭐ MAIS VANTAJOSO",
+    badgeTxt: "MAIS VANTAJOSO",
     badgeClass: "badge-green",
     corValor: "#16a34a",
     subtitulo: "Pague uma única vez e use para sempre, sem mensalidades futuras.",
     beneficios: [
-      "✅ Tudo do plano Mensal e Anual",
-      "♾️ Sem vencimento e sem cobranças recorrentes",
-      "✅ Atualizações contínuas do sistema e suporte prioritário"
+      "Tudo do plano Mensal e Anual",
+      "Sem vencimento e sem cobranças recorrentes",
+      "Atualizações contínuas do sistema e suporte prioritário"
     ],
     pix: PIX_VITALICIO,
     checkoutUrl: LINK_MP_VITALICIO,
     dias: 0,
-    validadeTxt: "♾️ Pra sempre, nunca vence",
+    validadeTxt: "Pra sempre, nunca vence",
     visivel: true,
     destaque: true
   }
 };
+
+function limparEmojisTexto(str){
+  if(!str) return '';
+  return String(str)
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
 
 function clonarPlanosPadrao(){
   let copia = {};
@@ -958,7 +966,7 @@ function atualizarVisibilidadeAreaPix(codigoPix, qrBase64 = "", msgErro = ""){
   }
   if(msgEl){
     if(msgErro){
-      msgEl.innerText = msgErro;
+      msgEl.innerText = limparEmojisTexto(msgErro);
       msgEl.classList.remove('hidden');
     }else{
       msgEl.innerText = '';
@@ -1056,8 +1064,14 @@ function normalizarPlanoObj(key, base, custom){
   if (isNaN(p.dias) || p.dias < 0) p.dias = base.dias;
   p.visivel = p.visivel !== false;
   p.checkoutUrl = (p.checkoutUrl || base.checkoutUrl || '').trim();
-  if(!p.tituloCurto) p.tituloCurto = p.nome;
+  p.tituloCurto = limparEmojisTexto(p.tituloCurto || p.nome || base.tituloCurto);
+  p.nome = limparEmojisTexto(p.nome || p.tituloCurto);
+  p.badgeTxt = limparEmojisTexto(p.badgeTxt || base.badgeTxt);
+  p.periodoTxt = limparEmojisTexto(p.periodoTxt || base.periodoTxt);
+  p.subtitulo = limparEmojisTexto(p.subtitulo || base.subtitulo);
+  p.validadeTxt = limparEmojisTexto(p.validadeTxt || base.validadeTxt);
   if(!p.beneficios || !Array.isArray(p.beneficios)) p.beneficios = [...base.beneficios];
+  p.beneficios = p.beneficios.map(b => limparEmojisTexto(b));
   return p;
 }
 function aplicarConfigPlanos(dados){
@@ -1103,18 +1117,18 @@ function renderizarPlanosNasTelas(){
     htmlTela += `
     <div class="plano gratis">
       <div style="display:flex;justify-content:space-between;align-items:center">
-        <h2 style="margin:0">🆓 Grátis</h2>
+        <h2 style="margin:0">Grátis</h2>
         <span class="badge badge-gray">COM LIMITAÇÕES</span>
       </div>
       <p style="font-size:26px;font-weight:800;color:#3f3f46;text-align:left;margin:8px 0 4px">R$ 0,00 <span style="font-size:13px;color:#71717a;font-weight:500">/ para começar</span></p>
       <small style="color:#71717a;display:block">Bom para começar a organizar suas vendas com limites essenciais.</small>
       <ul class="plano-lista">
-        <li>⚠️ Limite de até <b>15 clientes</b> cadastradas</li>
-        <li>⚠️ Limite de até <b>20 pedidos</b> registrados</li>
-        <li>⚠️ Limite de até <b>2 catálogos</b> salvos</li>
-        <li>✅ Cobrança individual no WhatsApp (cobrança em lote bloqueada)</li>
+        <li>Limite de até <b>15 clientes</b> cadastradas</li>
+        <li>Limite de até <b>20 pedidos</b> registrados</li>
+        <li>Limite de até <b>2 catálogos</b> salvos</li>
+        <li>Cobrança individual no WhatsApp (cobrança em lote bloqueada)</li>
       </ul>
-      <button class="outline" onclick="ativarPlanoGratis()">🆓 USAR PLANO GRÁTIS</button>
+      <button class="outline" onclick="ativarPlanoGratis()">USAR PLANO GRÁTIS</button>
     </div>`;
   }
 
@@ -1123,18 +1137,19 @@ function renderizarPlanosNasTelas(){
     if(!p.visivel) return;
     let extraClass = p.destaque ? 'plano destaque' : 'plano';
     let extraStyle = (!p.destaque && k==='anual') ? 'border-color:#fed7aa' : '';
-    let lis = (p.beneficios || []).map(b=>'<li>'+b+'</li>').join('');
+    let lis = (p.beneficios || []).map(b=>'<li>'+limparEmojisTexto(b)+'</li>').join('');
     let valNum = obterValorNumericoPlano(p);
+    let tituloPlano = limparEmojisTexto(p.tituloCurto || p.nome);
     htmlTela += `
     <div class="${extraClass}" style="${extraStyle}">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-        <h2 style="margin:0">${p.tituloCurto || p.nome}</h2>
-        <span class="badge ${p.badgeClass || 'badge-orange'}">${p.badgeTxt || ''}</span>
+        <h2 style="margin:0">${tituloPlano}</h2>
+        <span class="badge ${p.badgeClass || 'badge-orange'}">${limparEmojisTexto(p.badgeTxt || '')}</span>
       </div>
-      <p style="font-size:26px;font-weight:800;color:${p.corValor || '#db2777'};text-align:left;margin:8px 0 4px">${fmt(valNum)} <span style="font-size:13px;color:#71717a;font-weight:500">${p.periodoTxt || ''}</span></p>
-      <small style="color:${p.destaque?'#15803d':'#71717a'};${p.destaque?'font-weight:600;':''}display:block">${p.subtitulo || ''}</small>
+      <p style="font-size:26px;font-weight:800;color:${p.corValor || '#db2777'};text-align:left;margin:8px 0 4px">${fmt(valNum)} <span style="font-size:13px;color:#71717a;font-weight:500">${limparEmojisTexto(p.periodoTxt || '')}</span></p>
+      <small style="color:${p.destaque?'#15803d':'#71717a'};${p.destaque?'font-weight:600;':''}display:block">${limparEmojisTexto(p.subtitulo || '')}</small>
       <ul class="plano-lista">${lis}</ul>
-      <button style="background:#0284c7" onclick="abrirPagamentoPlano('${p.key}')">💙 ASSINAR ${p.tituloCurto || p.nome} - PIX ${fmt(valNum)}</button>
+      <button style="background:#0284c7" onclick="abrirPagamentoPlano('${p.key}')">ASSINAR ${tituloPlano} - PIX ${fmt(valNum)}</button>
     </div>`;
   });
   if(elTela) elTela.innerHTML = htmlTela || '<div class="box" style="text-align:center">Nenhum plano visível no momento.</div>';
@@ -1143,14 +1158,14 @@ function renderizarPlanosNasTelas(){
   if(VISIBILIDADE_GRATIS.secPlanoApp){
     htmlSec += `
     <div class="plano gratis">
-      <div style="display:flex;justify-content:space-between;align-items:center"><h2>🆓 Grátis</h2><span class="badge badge-gray">COM LIMITAÇÕES</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><h2>Grátis</h2><span class="badge badge-gray">COM LIMITAÇÕES</span></div>
       <p style="font-size:26px;font-weight:800;color:#3f3f46;text-align:left;margin:6px 0">R$ 0,00 <span style="font-size:13px;color:#71717a;font-weight:500">/ com limites</span></p>
       <ul class="plano-lista">
-        <li>⚠️ Até <b>15 clientes</b> e <b>20 pedidos</b></li>
-        <li>⚠️ Até <b>2 catálogos</b> salvos</li>
-        <li>⚠️ Sem cobrança em lote (cobra 1 por vez no WhatsApp)</li>
+        <li>Até <b>15 clientes</b> e <b>20 pedidos</b></li>
+        <li>Até <b>2 catálogos</b> salvos</li>
+        <li>Sem cobrança em lote (cobra 1 por vez no WhatsApp)</li>
       </ul>
-      <button class="outline" onclick="ativarPlanoGratis()">🆓 ATIVAR PLANO GRÁTIS</button>
+      <button class="outline" onclick="ativarPlanoGratis()">ATIVAR PLANO GRÁTIS</button>
     </div>`;
   }
 
@@ -1159,14 +1174,15 @@ function renderizarPlanosNasTelas(){
     if(!p.visivel) return;
     let extraClass = p.destaque ? 'plano destaque' : 'plano';
     let extraStyle = (!p.destaque && k==='anual') ? 'border-color:#fed7aa' : '';
-    let lis = (p.beneficios || []).map(b=>'<li>'+b+'</li>').join('');
+    let lis = (p.beneficios || []).map(b=>'<li>'+limparEmojisTexto(b)+'</li>').join('');
     let valNum = obterValorNumericoPlano(p);
+    let tituloPlano = limparEmojisTexto(p.tituloCurto || p.nome);
     htmlSec += `
     <div class="${extraClass}" style="${extraStyle}">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><h2>${p.tituloCurto || p.nome}</h2><span class="badge ${p.badgeClass || 'badge-orange'}">${p.badgeTxt || ''}</span></div>
-      <p style="font-size:26px;font-weight:800;color:${p.corValor || '#db2777'};text-align:left;margin:6px 0">${fmt(valNum)} <span style="font-size:13px;color:#71717a;font-weight:500">${p.periodoTxt || ''}</span></p>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><h2>${tituloPlano}</h2><span class="badge ${p.badgeClass || 'badge-orange'}">${limparEmojisTexto(p.badgeTxt || '')}</span></div>
+      <p style="font-size:26px;font-weight:800;color:${p.corValor || '#db2777'};text-align:left;margin:6px 0">${fmt(valNum)} <span style="font-size:13px;color:#71717a;font-weight:500">${limparEmojisTexto(p.periodoTxt || '')}</span></p>
       <ul class="plano-lista">${lis}</ul>
-      <button style="background:#0284c7" onclick="abrirPagamentoPlano('${p.key}')">💙 QUERO O ${p.tituloCurto || p.nome} - PIX ${fmt(valNum)}</button>
+      <button style="background:#0284c7" onclick="abrirPagamentoPlano('${p.key}')">QUERO O ${tituloPlano} - PIX ${fmt(valNum)}</button>
     </div>`;
   });
   if(elSec) elSec.innerHTML = htmlSec || '<div class="box" style="text-align:center">Nenhum plano disponível no momento.</div>';
@@ -1177,7 +1193,7 @@ function renderizarEditorPlanosAdmin(){
   let gratisCard = `
     <div class="adm-plano-card">
       <div style="display:flex;justify-content:space-between;align-items:center">
-        <b>🆓 Plano Grátis (R$ 0,00)</b>
+        <b>Plano Grátis (R$ 0,00)</b>
         <span class="badge ${(VISIBILIDADE_GRATIS.telaPlanos || VISIBILIDADE_GRATIS.secPlanoApp) ? 'badge-green' : 'badge-red'}">${(VISIBILIDADE_GRATIS.telaPlanos || VISIBILIDADE_GRATIS.secPlanoApp) ? 'VISÍVEL' : 'OCULTO'}</span>
       </div>
       <div class="adm-plano-grid">
@@ -1192,7 +1208,7 @@ function renderizarEditorPlanosAdmin(){
     <div class="adm-plano-card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
         <b>${p.tipo} (${k})</b>
-        <span class="badge ${p.visivel ? 'badge-green' : 'badge-red'}">${p.visivel ? '👁️ VISÍVEL' : '🙈 INVISÍVEL'}</span>
+        <span class="badge ${p.visivel ? 'badge-green' : 'badge-red'}">${p.visivel ? 'VISÍVEL' : 'INVISÍVEL'}</span>
       </div>
       <label style="font-size:12px;display:flex;align-items:center;gap:6px;margin-top:6px">
         <input type="checkbox" id="admPlanoVisivel_${k}" ${p.visivel ? 'checked' : ''}>
@@ -1201,7 +1217,7 @@ function renderizarEditorPlanosAdmin(){
       <div class="adm-plano-grid">
         <div>
           <label style="font-size:11px;font-weight:700">NOME DO PLANO</label>
-          <input id="admPlanoNome_${k}" value="${(p.tituloCurto || p.nome).replace(/"/g,'&quot;')}">
+          <input id="admPlanoNome_${k}" value="${limparEmojisTexto(p.tituloCurto || p.nome).replace(/"/g,'&quot;')}">
         </div>
         <div>
           <label style="font-size:11px;font-weight:700">VALOR (R$)</label>
@@ -1215,7 +1231,7 @@ function renderizarEditorPlanosAdmin(){
         </div>
         <div>
           <label style="font-size:11px;font-weight:700">TEXTO DO PERÍODO</label>
-          <input id="admPlanoPeriodo_${k}" value="${(p.periodoTxt || '').replace(/"/g,'&quot;')}">
+          <input id="admPlanoPeriodo_${k}" value="${limparEmojisTexto(p.periodoTxt || '').replace(/"/g,'&quot;')}">
         </div>
       </div>
       <label style="font-size:11px;font-weight:700">LINK MERCADO PAGO</label>
@@ -1232,12 +1248,12 @@ window.salvarConfigPlanosAdmin = async function(){
   Object.keys(PLANOS).forEach(k=>{
     let base = PLANOS[k];
     let vis = document.getElementById('admPlanoVisivel_'+k)?.checked ?? true;
-    let nomeEditado = (document.getElementById('admPlanoNome_'+k)?.value || base.tituloCurto || base.nome).trim();
+    let nomeEditado = limparEmojisTexto(document.getElementById('admPlanoNome_'+k)?.value || base.tituloCurto || base.nome);
     let valEditado = parseFloat(document.getElementById('admPlanoValor_'+k)?.value);
     if(isNaN(valEditado) || valEditado < 0) valEditado = obterValorNumericoPlano(base);
     let diasEditado = parseInt(document.getElementById('admPlanoDias_'+k)?.value, 10);
     if(isNaN(diasEditado) || diasEditado < 0) diasEditado = base.dias;
-    let periodoEditado = (document.getElementById('admPlanoPeriodo_'+k)?.value || '').trim();
+    let periodoEditado = limparEmojisTexto(document.getElementById('admPlanoPeriodo_'+k)?.value || '');
     let checkoutEditado = (document.getElementById('admPlanoCheckout_'+k)?.value || base.checkoutUrl || '').trim();
     let pixEditado = (document.getElementById('admPlanoPix_'+k)?.value || base.pix).trim();
 
@@ -1251,7 +1267,7 @@ window.salvarConfigPlanosAdmin = async function(){
       periodoTxt: periodoEditado,
       checkoutUrl: checkoutEditado,
       pix: pixEditado,
-      validadeTxt: base.tipo === 'VITALICIO' || diasEditado === 0 ? '♾️ Pra sempre, nunca vence' : '⏳ Vale por ' + diasEditado + (diasEditado === 1 ? ' dia' : ' dias')
+      validadeTxt: base.tipo === 'VITALICIO' || diasEditado === 0 ? 'Pra sempre, nunca vence' : 'Vale por ' + diasEditado + (diasEditado === 1 ? ' dia' : ' dias')
     });
   });
 
@@ -1310,12 +1326,12 @@ window.ativarPlanoGratis=async function(){
   usuarioAtual.planoLiberado=false;
   usuarioAtual.bloqueado=false;
   usuarioAtual.planoTipo='GRATIS';
-  usuarioAtual.planoEscolhido='🆓 GRÁTIS (Com limitações)';
+  usuarioAtual.planoEscolhido='GRÁTIS (Com limitações)';
   usuarioAtual.planoValidade=null;
   try{
     await setDoc(doc(db,"revende_users",emailToId(usuarioAtual.email)),usuarioAtual,{merge:true});
   }catch(e){}
-  alert('🆓 Plano Grátis ativado! Limites: até '+LIMITES_GRATIS.clientes+' clientes, '+LIMITES_GRATIS.pedidos+' pedidos e '+LIMITES_GRATIS.catalogos+' catálogos.');
+  alert('Plano Grátis ativado! Limites: até '+LIMITES_GRATIS.clientes+' clientes, '+LIMITES_GRATIS.pedidos+' pedidos e '+LIMITES_GRATIS.catalogos+' catálogos.');
   abrirApp(usuarioAtual.nome,usuarioAtual.whats,usuarioAtual.marca);
 }
 window.mostrar=function(id){if(id==='telaPlanos') renderizarPlanosNasTelas();['telaHome','telaLogin','telaCadastro','telaEsqueciSenha','telaPlanos','telaPagamentoPlano','telaApp','telaAdminLogin','telaAdminPainel','telaAdminDetalhe'].forEach(t=>document.getElementById(t).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');fecharMenuFlutuante();window.scrollTo(0,0)}
@@ -1329,8 +1345,8 @@ window.irMenu=function(s){fecharMenuFlutuante(); if(document.getElementById('tel
 window.irMenuPlanos=function(s){fecharMenuFlutuante(); if(!usuarioAtual){mostrar('telaHome');return;} mostrar('telaApp'); mostrarSecao(s);}
 window.abrirWhatsSuporte=function(){window.open('https://wa.me/'+FONE_SUPORTE_WA+'?text='+encodeURIComponent('Olá! Preciso de ajuda com RevendePro!'),'_blank');}
 window.enviarFeedbackWhats=function(){let nota=document.getElementById('fbNota').value;let txt=document.getElementById('fbMensagem').value.trim();if(!txt){alert('Escreva sua mensagem de feedback antes de enviar!');return;}let quem=usuarioAtual?(usuarioAtual.nome+' ('+usuarioAtual.email+')'):'Visitante';let msg='⭐ FEEDBACK - RevendePro\n\n👤 De: '+quem+'\n📊 Avaliação: '+nota+'\n💬 Mensagem:\n'+txt;document.getElementById('msgFeedback').innerText='✅ Abrindo WhatsApp para enviar seu feedback...';window.open('https://wa.me/'+FONE_SUPORTE_WA+'?text='+encodeURIComponent(msg),'_blank');document.getElementById('fbMensagem').value='';}
-window.atualizarMeuPlano=function(){let u=usuarioAtual;if(!u) return;document.getElementById('planoNomeCliente').innerText=u.nome;let tipoTxt = u.planoTipo==='TESTE1REAL'?(PLANOS.teste1real?.tituloCurto||'🧪 Teste R$ 1,00'):u.planoTipo==='MENSAL'?(PLANOS.mensal?.tituloCurto||'📅 Mensal'):u.planoTipo==='ANUAL'?(PLANOS.anual?.tituloCurto||'📅 Anual'):u.planoTipo==='VITALICIO'?(PLANOS.vitalicio?.tituloCurto||'♾️ Vitalício'):u.planoTipo==='GRATIS'?'🆓 Grátis (Com limitações)':(u.planoEscolhido||'Teste grátis');document.getElementById('planoAtualTxt').innerText=u.bloqueado?'🔒 Bloqueado':u.planoLiberado?tipoTxt:tipoTxt;document.getElementById('planoVenceTxt').innerText=u.planoTipo==='VITALICIO'?'♾️ Pra sempre!':u.planoTipo==='GRATIS'?'♾️ Sem vencimento (com limites)':(u.planoValidade?new Date(u.planoValidade).toLocaleDateString('pt-BR'):'-');let dias=diasDesde(u.inicio||Date.now());let rest=7-dias;let diasRestPlano = u.planoValidade?Math.ceil((u.planoValidade-Date.now())/(1000*60*60*24)):0;document.getElementById('planoDiasTxt').innerText=u.bloqueado?'🔒 BLOQUEADO - Renove':u.planoLiberado&&u.planoTipo==='VITALICIO'?'♾️ Vitalício':u.planoLiberado?'📅 Faltam '+Math.max(0,diasRestPlano)+' dias':u.planoTipo==='GRATIS'?'🆓 Grátis (até '+LIMITES_GRATIS.clientes+' clientes / '+LIMITES_GRATIS.pedidos+' pedidos)':(rest>0?'🎁 Faltam '+rest+' dias':'🔒 BLOQUEADO');}
-window.atualizarPerfil=function(){let u=usuarioAtual;if(!u) return;document.getElementById('perfilNomeTxt').innerText=u.nome;document.getElementById('perfilNome').innerText=u.nome;document.getElementById('perfilWhats').innerText=u.whats||'-';document.getElementById('perfilEmail').innerText=u.email;document.getElementById('perfilMarca').innerText=u.marca||'-';document.getElementById('perfilPlano').innerText=u.bloqueado?'🔒 Bloqueado':u.planoLiberado?(u.planoTipo||u.planoEscolhido||'Liberado'):(u.planoTipo==='GRATIS'?'🆓 Grátis':'Teste grátis');document.getElementById('perfilTotal').innerText=clientes.length;document.getElementById('editNome').value=u.nome;document.getElementById('editWhats').value=u.whats||'';document.getElementById('editMarca').value=u.marca||'💄 Avon';}
+window.atualizarMeuPlano=function(){let u=usuarioAtual;if(!u) return;document.getElementById('planoNomeCliente').innerText=u.nome;let tipoTxt = u.planoTipo==='TESTE1REAL'?limparEmojisTexto(PLANOS.teste1real?.tituloCurto||'Teste R$ 1,00'):u.planoTipo==='MENSAL'?limparEmojisTexto(PLANOS.mensal?.tituloCurto||'Mensal'):u.planoTipo==='ANUAL'?limparEmojisTexto(PLANOS.anual?.tituloCurto||'Anual'):u.planoTipo==='VITALICIO'?limparEmojisTexto(PLANOS.vitalicio?.tituloCurto||'Vitalício'):u.planoTipo==='GRATIS'?'Grátis (Com limitações)':limparEmojisTexto(u.planoEscolhido||'Teste grátis');document.getElementById('planoAtualTxt').innerText=u.bloqueado?'Bloqueado':u.planoLiberado?tipoTxt:tipoTxt;document.getElementById('planoVenceTxt').innerText=u.planoTipo==='VITALICIO'?'Pra sempre!':u.planoTipo==='GRATIS'?'Sem vencimento (com limites)':(u.planoValidade?new Date(u.planoValidade).toLocaleDateString('pt-BR'):'-');let dias=diasDesde(u.inicio||Date.now());let rest=7-dias;let diasRestPlano = u.planoValidade?Math.ceil((u.planoValidade-Date.now())/(1000*60*60*24)):0;document.getElementById('planoDiasTxt').innerText=u.bloqueado?'BLOQUEADO - Renove':u.planoLiberado&&u.planoTipo==='VITALICIO'?'Vitalício':u.planoLiberado?'Faltam '+Math.max(0,diasRestPlano)+' dias':u.planoTipo==='GRATIS'?'Grátis (até '+LIMITES_GRATIS.clientes+' clientes / '+LIMITES_GRATIS.pedidos+' pedidos)':(rest>0?'Faltam '+rest+' dias':'BLOQUEADO');}
+window.atualizarPerfil=function(){let u=usuarioAtual;if(!u) return;document.getElementById('perfilNomeTxt').innerText=u.nome;document.getElementById('perfilNome').innerText=u.nome;document.getElementById('perfilWhats').innerText=u.whats||'-';document.getElementById('perfilEmail').innerText=u.email;document.getElementById('perfilMarca').innerText=u.marca||'-';document.getElementById('perfilPlano').innerText=u.bloqueado?'Bloqueado':u.planoLiberado?limparEmojisTexto(u.planoTipo||u.planoEscolhido||'Liberado'):(u.planoTipo==='GRATIS'?'Grátis':'Teste grátis');document.getElementById('perfilTotal').innerText=clientes.length;document.getElementById('editNome').value=u.nome;document.getElementById('editWhats').value=u.whats||'';document.getElementById('editMarca').value=u.marca||'💄 Avon';}
 window.toggleEditarPerfil=function(){document.getElementById('formPerfil').classList.toggle('hidden');}
 window.salvarPerfil=async function(){let n=document.getElementById('editNome').value.trim();let w=document.getElementById('editWhats').value.trim();let m=document.getElementById('editMarca').value;if(!n||!w){alert('Preencha nome e Whats!');return;}usuarioAtual.nome=n;usuarioAtual.whats=w;usuarioAtual.marca=m;await setDoc(doc(db,"revende_users",emailToId(usuarioAtual.email)),usuarioAtual,{merge:true});document.getElementById('nomeUser').innerText=n;document.getElementById('whatsUser').innerText=w;document.getElementById('marcaUser').innerText=m;document.getElementById('formPerfil').classList.add('hidden');atualizarPerfil();alert('✅ Perfil atualizado!');}
 window.entrarAdmin=async function(){let em=document.getElementById('adminEmail').value.trim().toLowerCase();let se=document.getElementById('adminSenha').value;let snap=await getDoc(doc(db,"revende_users",emailToId(em)));if(!snap.exists()||snap.data().senha!==se){document.getElementById('msgAdmin').innerText='E-mail ou senha errados.';return;}if(em!==EMAIL_ADM){document.getElementById('msgAdmin').innerText='Não é ADM.';return;}adminOriginal=snap.data();isAdminView=false;await carregarConfigPlanos();await listarClientesAdmin();mostrar('telaAdminPainel');}
@@ -1349,11 +1365,11 @@ window.abrirDetalheRevendedora=async function(email){
   let vencido=planoVencido(c);
   let diasRestTeste=Math.max(0,7-diasDesde(c.inicio||Date.now()));
   let diasRestPlano=c.planoValidade?Math.ceil((c.planoValidade-Date.now())/(1000*60*60*24)):0;
-  let statusTxt=c.bloqueado?'<span class="badge badge-red">🔒 BLOQUEADO</span>':c.planoLiberado&&!vencido?'<span class="badge badge-green">✅ PAGA - '+(c.planoTipo||'')+'</span>':vencido?'<span class="badge badge-red">⏳ VENCIDO</span>':c.planoTipo==='GRATIS'?'<span class="badge badge-gray">🆓 GRÁTIS</span>':'<span class="badge badge-orange">🎁 TESTE GRÁTIS</span>';
+  let statusTxt=c.bloqueado?'<span class="badge badge-red">BLOQUEADO</span>':c.planoLiberado&&!vencido?'<span class="badge badge-green">PAGA - '+(c.planoTipo||'')+'</span>':vencido?'<span class="badge badge-red">VENCIDO</span>':c.planoTipo==='GRATIS'?'<span class="badge badge-gray">GRÁTIS</span>':'<span class="badge badge-orange">TESTE GRÁTIS</span>';
   document.getElementById('detRevNome').innerText=c.nome;
   document.getElementById('detRevSub').innerText='Revendedora desde '+(c.inicio?new Date(c.inicio).toLocaleDateString('pt-BR'):'-');
   document.getElementById('detRevStatus').innerHTML=statusTxt;
-  document.getElementById('detRevInfo').innerHTML='<b>👤 Nome completo:</b> '+c.nome+'<br><b>📱 WhatsApp:</b> '+(c.whats||'-')+'<br><b>📧 E-mail:</b> '+c.email+'<br><b>🏷️ Marca:</b> '+(c.marca||'-')+'<br><b>📄 Termos aceitos:</b> '+(c.termosAceitos?'✅ Sim':'Não')+'<br><b>📅 Criou conta em:</b> '+(c.inicio?new Date(c.inicio).toLocaleDateString('pt-BR')+' às '+new Date(c.inicio).toLocaleTimeString('pt-BR'):'-')+'<br><b>📦 Plano atual:</b> '+(c.planoTipo||'TESTE GRÁTIS')+'<br><b>📦 Plano escolhido:</b> '+(c.planoEscolhido||'-')+'<br><b>📅 Vence em:</b> '+(c.planoTipo==='VITALICIO'?'♾️ Pra sempre!':c.planoValidade?new Date(c.planoValidade).toLocaleDateString('pt-BR'):'-')+'<br><b>⏳ Dias restantes:</b> '+(c.planoLiberado&&c.planoTipo!=='VITALICIO'?Math.max(0,diasRestPlano)+' dias':c.planoLiberado&&c.planoTipo==='VITALICIO'?'♾️ Nunca vence':c.planoTipo==='GRATIS'?'🆓 Plano Grátis':diasRestTeste+' dias de teste')+'<br><b>🔒 Bloqueada?</b> '+(c.bloqueado?'SIM - Só vê Planos':'NÃO');
+  document.getElementById('detRevInfo').innerHTML='<b>👤 Nome completo:</b> '+c.nome+'<br><b>📱 WhatsApp:</b> '+(c.whats||'-')+'<br><b>📧 E-mail:</b> '+c.email+'<br><b>🏷️ Marca:</b> '+(c.marca||'-')+'<br><b>📄 Termos aceitos:</b> '+(c.termosAceitos?'✅ Sim':'Não')+'<br><b>📅 Criou conta em:</b> '+(c.inicio?new Date(c.inicio).toLocaleDateString('pt-BR')+' às '+new Date(c.inicio).toLocaleTimeString('pt-BR'):'-')+'<br><b>📦 Plano atual:</b> '+(c.planoTipo||'TESTE GRÁTIS')+'<br><b>📦 Plano escolhido:</b> '+limparEmojisTexto(c.planoEscolhido||'-')+'<br><b>📅 Vence em:</b> '+(c.planoTipo==='VITALICIO'?'Pra sempre!':c.planoValidade?new Date(c.planoValidade).toLocaleDateString('pt-BR'):'-')+'<br><b>⏳ Dias restantes:</b> '+(c.planoLiberado&&c.planoTipo!=='VITALICIO'?Math.max(0,diasRestPlano)+' dias':c.planoLiberado&&c.planoTipo==='VITALICIO'?'Nunca vence':c.planoTipo==='GRATIS'?'Plano Grátis':diasRestTeste+' dias de teste')+'<br><b>🔒 Bloqueada?</b> '+(c.bloqueado?'SIM - Só vê Planos':'NÃO');
   document.getElementById('detRevTotalClientes').innerText=qtdClientes;
   document.getElementById('detRevTotalPedidos').innerText=listaPedidos.length;
   document.getElementById('detRevTotalVendido').innerText=fmt(total);
@@ -1391,7 +1407,7 @@ function valorEstimadoPlano(tipo){
 }
 window.listarClientesAdmin=async function(){
   renderizarEditorPlanosAdmin();
-  let s=await getDocs(collection(db,"revende_users"));let lista=[];s.forEach(d=>lista.push(d.data()));lista=lista.filter(c=>!c.isAdmin);let pagas=lista.filter(c=>c.planoLiberado && !planoVencido(c) && !c.bloqueado).length;let teste=lista.length-pagas;document.getElementById('admTotalUsers').innerText=lista.length;document.getElementById('admTotalPagas').innerText=pagas;document.getElementById('admTotalTeste').innerText=teste;document.getElementById('admFaturamento').innerText=fmt(lista.filter(c=>c.planoLiberado).reduce((sum,c)=>sum+valorEstimadoPlano(c.planoTipo),0));document.getElementById('admFaturamentoDet').innerText='Soma dos planos liberados';await listarPagamentosAdmin();let busca=(document.getElementById('buscaAdmin').value||'').toLowerCase();let html='';lista.forEach(c=>{let vencido=planoVencido(c);if(filtroAdmin==='pagas'&&(!c.planoLiberado||vencido||c.bloqueado)) return;if(filtroAdmin==='teste'&&(c.planoLiberado&&!vencido&&!c.bloqueado)) return;if(busca&&c.nome.toLowerCase().indexOf(busca)===-1&&c.email.toLowerCase().indexOf(busca)===-1) return;let dias=7-diasDesde(c.inicio||Date.now());let diasPlano=c.planoValidade?Math.ceil((c.planoValidade-Date.now())/(1000*60*60*24)):0;let statusTxt=c.bloqueado?'<span class="badge-red">🔒 BLOQUEADO</span>':c.planoLiberado&&!vencido?'<span class="badge-green">✅ PAGA - '+(c.planoTipo||'')+' - faltam '+Math.max(0,diasPlano)+' dias</span>':vencido?'<span class="badge-red">⏳ VENCIDO - '+(c.planoTipo||'')+'</span>':c.planoTipo==='GRATIS'?'<span class="badge-orange">🆓 GRÁTIS</span>':'<span class="badge-red">🔒 TESTE - faltam '+Math.max(0,dias)+' dias</span>';html+='<div class="cliente" style="cursor:pointer" onclick="abrirDetalheRevendedora(\''+c.email+'\')"><b>👤 '+c.nome+'</b> '+statusTxt+' <span style="float:right">👁️ Ver tudo ›</span><br><small>📱 '+(c.whats||'-')+'</small><br><small>📧 '+c.email+'</small><br><small>🏷️ '+(c.marca||'')+' | 📦 '+(c.planoTipo||'TESTE')+' | 📅 Vence: '+(c.planoValidade?new Date(c.planoValidade).toLocaleDateString('pt-BR'):'-')+'</small><br><div class="linha"><button class="small" style="background:#0284c7" onclick="event.stopPropagation();liberarClienteAdmin(\''+c.email+'\',\'TESTE1REAL\')">🧪 Teste R$ 1</button><button class="small green" onclick="event.stopPropagation();liberarClienteAdmin(\''+c.email+'\',\'MENSAL\')">✅ Mensal 30d</button><button class="small orange" onclick="event.stopPropagation();liberarClienteAdmin(\''+c.email+'\',\'ANUAL\')">📅 Anual 365d</button><button class="small" style="background:#db2777" onclick="event.stopPropagation();liberarClienteAdmin(\''+c.email+'\',\'VITALICIO\')">♾️ Vitalício</button></div><div class="linha"><button class="small" style="background:#25D366" onclick="event.stopPropagation();gerarEMandarCodigo(\''+c.email+'\',\''+(c.whats||'')+'\',\''+c.nome.replace(/'/g,'')+'\')">📱 Mandar Código</button><button class="small red" onclick="event.stopPropagation();abrirModalBloquear(\''+c.email+'\',\''+c.nome.replace(/'/g,'')+'\')">🔒 Bloquear</button><button class="small gray" onclick="event.stopPropagation();verComoRevendedora(\''+c.email+'\')">👁️ Ver como ela</button></div></div>';});document.getElementById('listaClientesAdmin').innerHTML=html||'<p>Nenhuma revendedora.</p>';}
+  let s=await getDocs(collection(db,"revende_users"));let lista=[];s.forEach(d=>lista.push(d.data()));lista=lista.filter(c=>!c.isAdmin);let pagas=lista.filter(c=>c.planoLiberado && !planoVencido(c) && !c.bloqueado).length;let teste=lista.length-pagas;document.getElementById('admTotalUsers').innerText=lista.length;document.getElementById('admTotalPagas').innerText=pagas;document.getElementById('admTotalTeste').innerText=teste;document.getElementById('admFaturamento').innerText=fmt(lista.filter(c=>c.planoLiberado).reduce((sum,c)=>sum+valorEstimadoPlano(c.planoTipo),0));document.getElementById('admFaturamentoDet').innerText='Soma dos planos liberados';await listarPagamentosAdmin();let busca=(document.getElementById('buscaAdmin').value||'').toLowerCase();let html='';lista.forEach(c=>{let vencido=planoVencido(c);if(filtroAdmin==='pagas'&&(!c.planoLiberado||vencido||c.bloqueado)) return;if(filtroAdmin==='teste'&&(c.planoLiberado&&!vencido&&!c.bloqueado)) return;if(busca&&c.nome.toLowerCase().indexOf(busca)===-1&&c.email.toLowerCase().indexOf(busca)===-1) return;let dias=7-diasDesde(c.inicio||Date.now());let diasPlano=c.planoValidade?Math.ceil((c.planoValidade-Date.now())/(1000*60*60*24)):0;let statusTxt=c.bloqueado?'<span class="badge-red">BLOQUEADO</span>':c.planoLiberado&&!vencido?'<span class="badge-green">PAGA - '+(c.planoTipo||'')+' - faltam '+Math.max(0,diasPlano)+' dias</span>':vencido?'<span class="badge-red">VENCIDO - '+(c.planoTipo||'')+'</span>':c.planoTipo==='GRATIS'?'<span class="badge-orange">GRÁTIS</span>':'<span class="badge-red">TESTE - faltam '+Math.max(0,dias)+' dias</span>';html+='<div class="cliente" style="cursor:pointer" onclick="abrirDetalheRevendedora(\''+c.email+'\')"><b>👤 '+c.nome+'</b> '+statusTxt+' <span style="float:right">👁️ Ver tudo ›</span><br><small>📱 '+(c.whats||'-')+'</small><br><small>📧 '+c.email+'</small><br><small>🏷️ '+(c.marca||'')+' | 📦 '+(c.planoTipo||'TESTE')+' | 📅 Vence: '+(c.planoValidade?new Date(c.planoValidade).toLocaleDateString('pt-BR'):'-')+'</small><br><div class="linha"><button class="small" style="background:#0284c7" onclick="event.stopPropagation();liberarClienteAdmin(\''+c.email+'\',\'TESTE1REAL\')">Teste R$ 1</button><button class="small green" onclick="event.stopPropagation();liberarClienteAdmin(\''+c.email+'\',\'MENSAL\')">Mensal 30d</button><button class="small orange" onclick="event.stopPropagation();liberarClienteAdmin(\''+c.email+'\',\'ANUAL\')">Anual 365d</button><button class="small" style="background:#db2777" onclick="event.stopPropagation();liberarClienteAdmin(\''+c.email+'\',\'VITALICIO\')">Vitalício</button></div><div class="linha"><button class="small" style="background:#25D366" onclick="event.stopPropagation();gerarEMandarCodigo(\''+c.email+'\',\''+(c.whats||'')+'\',\''+c.nome.replace(/'/g,'')+'\')">📱 Mandar Código</button><button class="small red" onclick="event.stopPropagation();abrirModalBloquear(\''+c.email+'\',\''+c.nome.replace(/'/g,'')+'\')">🔒 Bloquear</button><button class="small gray" onclick="event.stopPropagation();verComoRevendedora(\''+c.email+'\')">👁️ Ver como ela</button></div></div>';});document.getElementById('listaClientesAdmin').innerHTML=html||'<p>Nenhuma revendedora.</p>';}
 window.liberarClienteAdmin=async function(email,tipo){tipo=tipo||'MENSAL';let ref=doc(db,"revende_users",emailToId(email));let planoCfg = Object.values(PLANOS).find(x=>x.tipo===tipo);let dias = tipo==='VITALICIO'?0:(planoCfg ? planoCfg.dias : (tipo==='ANUAL'?365:tipo==='TESTE1REAL'?1:30));let dados={planoLiberado:true,bloqueado:false,planoTipo:tipo,planoValidade:tipo==='VITALICIO'?null:Date.now()+dias*24*60*60*1000};await setDoc(ref,dados,{merge:true});await listarClientesAdmin();alert('Liberado '+tipo+'!');}
 window.liberarVitalicioAdmin=async function(email){await window.liberarClienteAdmin(email,'VITALICIO');}
 window.abrirModalBloquear=function(email,nome){emailBloquearAtual=email;nomeBloquearAtual=nome;document.getElementById('nomeBloquearTxt').innerText=nome;document.getElementById('modalBloquear').classList.remove('hidden');}
@@ -1430,10 +1446,11 @@ window.abrirPagamentoPlano=async function(tipo){
   let valorFmt = fmt(valorNum);
   pagamentoIdAtual = gerarPagamentoId(p.tipo);
   mpPaymentIdAtual = '';
-  document.getElementById('tituloPagamentoPlano').innerText='Pagamento - '+(p.tituloCurto || p.nome);
-  document.getElementById('subPagamentoPlano').innerText='Você escolheu: '+(p.tituloCurto || p.nome);
+  let tituloLimpo = limparEmojisTexto(p.tituloCurto || p.nome);
+  document.getElementById('tituloPagamentoPlano').innerText='Pagamento - '+tituloLimpo;
+  document.getElementById('subPagamentoPlano').innerText='Você escolheu: '+tituloLimpo;
   document.getElementById('valorPagamentoPlano').innerText=valorFmt;
-  document.getElementById('validadePagamentoPlano').innerText=p.validadeTxt || '';
+  document.getElementById('validadePagamentoPlano').innerText=limparEmojisTexto(p.validadeTxt || '');
   document.getElementById('refPagamentoPlano').innerText=pagamentoIdAtual;
   document.getElementById('statusPagamentoPlano').innerText='PENDENTE';
   let btnMp = document.getElementById('btnLinkMercadoPago');
@@ -1448,11 +1465,11 @@ window.abrirPagamentoPlano=async function(tipo){
   }
 
   let userDocId = emailToId(usuarioAtual.email);
-  usuarioAtual.planoEscolhido=p.nome;
+  usuarioAtual.planoEscolhido=tituloLimpo;
 
   try{
     await setDoc(doc(db,"revende_users",userDocId),{
-      planoEscolhido:p.nome,
+      planoEscolhido:tituloLimpo,
       ultimoPagamentoId:pagamentoIdAtual
     },{merge:true});
 
@@ -1463,7 +1480,7 @@ window.abrirPagamentoPlano=async function(tipo){
       nome:usuarioAtual.nome || '',
       whats:usuarioAtual.whats || '',
       planoTipo:p.tipo,
-      planoNome:p.nome,
+      planoNome:tituloLimpo,
       valor:valorFmt,
       valorNum:valorNum,
       dias:p.dias,
@@ -1491,7 +1508,7 @@ window.abrirPagamentoPlano=async function(tipo){
           nome:usuarioAtual.nome || '',
           whats:usuarioAtual.whats||'',
           planoTipo:p.tipo,
-          planoNome:p.nome,
+          planoNome:tituloLimpo,
           valor:valorFmt,
           valorNum:valorNum,
           dias:p.dias,
@@ -1568,7 +1585,7 @@ window.verificarStatusPagamentoNoFirestore=async function(){
       let planoAtivoNoBanco = temPlanoPagoAtivo(dadosUser);
       if(planoAtivoNoBanco || (payData && String(payData.status).toUpperCase()==='PAGO')){
         usuarioAtual=dadosUser;
-        document.getElementById('statusPagamentoPlano').innerText='PAGO ✅';
+        document.getElementById('statusPagamentoPlano').innerText='PAGO';
         alert('✅ Pagamento confirmado! Seu plano '+(dadosUser.planoTipo||'')+' foi liberado.');
         abrirApp(usuarioAtual.nome,usuarioAtual.whats,usuarioAtual.marca);
         return;
@@ -1594,7 +1611,7 @@ window.verificarStatusPagamentoNoFirestore=async function(){
         if(verif.mpPaymentId && !mpPaymentIdAtual) mpPaymentIdAtual = verif.mpPaymentId;
         if(verif.verdadeiro){
           await ativarPlanoNoBancoPorPagamento(payData);
-          document.getElementById('statusPagamentoPlano').innerText='PAGO ✅';
+          document.getElementById('statusPagamentoPlano').innerText='PAGO';
           alert('✅ Pagamento aprovado no Mercado Pago! Seu plano '+(usuarioAtual.planoTipo||'')+' foi liberado.');
           abrirApp(usuarioAtual.nome,usuarioAtual.whats,usuarioAtual.marca);
           return;
@@ -1609,7 +1626,7 @@ window.verificarStatusPagamentoNoFirestore=async function(){
     alert('❌ Erro ao verificar pagamento. Tente novamente em instantes.');
   }
 }
-window.jaPagueiPlano=async function(){let u=usuarioAtual;let p=PLANOS[planoPagamentoAtual];let planoTxt=p?p.nome:planoPagamentoAtual;let msg='💄 NOVO PAGAMENTO - RevendePro\n\n📦 Plano: '+planoTxt+'\n🆔 Ref: '+(pagamentoIdAtual||'-')+'\n👤 Nome: '+u.nome+'\n📱 WhatsApp: '+u.whats+'\n📧 E-mail: '+u.email+'\n🏷️ Marca: '+(u.marca||'-')+'\n\n✅ Já fiz o PIX! Segue o comprovante:';window.open('https://wa.me/'+FONE_SUPORTE_WA+'?text='+encodeURIComponent(msg),'_blank');alert('✅ WhatsApp ('+FONE_SUPORTE_EXIBICAO+') aberto! Anexa o comprovante e envia!')}
+window.jaPagueiPlano=async function(){let u=usuarioAtual;let p=PLANOS[planoPagamentoAtual];let planoTxt=limparEmojisTexto(p?p.nome:planoPagamentoAtual);let msg='💄 NOVO PAGAMENTO - RevendePro\n\n📦 Plano: '+planoTxt+'\n🆔 Ref: '+(pagamentoIdAtual||'-')+'\n👤 Nome: '+u.nome+'\n📱 WhatsApp: '+u.whats+'\n📧 E-mail: '+u.email+'\n🏷️ Marca: '+(u.marca||'-')+'\n\n✅ Já fiz o PIX! Segue o comprovante:';window.open('https://wa.me/'+FONE_SUPORTE_WA+'?text='+encodeURIComponent(msg),'_blank');alert('✅ WhatsApp ('+FONE_SUPORTE_EXIBICAO+') aberto! Anexa o comprovante e envia!')}
 window.liberarComCodigo=async function(){let cod=document.getElementById('codigoPlanoInput').value.trim().toUpperCase();if(!cod){document.getElementById('msgPlano').innerText='Digite o código';return}let snap=await getDocs(collection(db,"revende_codigos"));let ach=null;snap.forEach(d=>{if(d.data().codigo===cod) ach=d.data()});if(!ach){document.getElementById('msgPlano').innerText='Código errado';return}let planoCfg = Object.values(PLANOS).find(x=>x.tipo===ach.tipo);let dias = ach.tipo==='VITALICIO'?0:(planoCfg ? planoCfg.dias : (ach.tipo==='ANUAL'?365:ach.tipo==='TESTE1REAL'?1:30));usuarioAtual.planoLiberado=true;usuarioAtual.bloqueado=false;usuarioAtual.planoTipo=ach.tipo||'MENSAL';if(ach.tipo==='VITALICIO') usuarioAtual.planoValidade=null; else usuarioAtual.planoValidade=Date.now()+dias*24*60*60*1000;await setDoc(doc(db,"revende_users",emailToId(usuarioAtual.email)),usuarioAtual,{merge:true});alert('🔓 Liberado '+ach.tipo+'!');location.reload()}
 
 function catKey(){ return 'revende_catalogos_'+(usuarioAtual?emailToId(usuarioAtual.email):'geral'); }
@@ -1625,7 +1642,7 @@ async function carregarCatalogos(){
 }
 window.salvarCatalogo=async function(){
   if(emPlanoGratis(usuarioAtual) && catalogos.length>=LIMITES_GRATIS.catalogos){
-    alert('🆓 No Plano Grátis o limite é de '+LIMITES_GRATIS.catalogos+' catálogos. Assine um plano para adicionar mais!');
+    alert('No Plano Grátis o limite é de '+LIMITES_GRATIS.catalogos+' catálogos. Assine um plano para adicionar mais!');
     mostrarSecao('secPlanoApp');
     return;
   }
@@ -1726,22 +1743,22 @@ window.excluirCatalogo=async function(id){
   await carregarCatalogos();
 }
 
-window.toggleFormCliente=function(){let f=document.getElementById('formCliente');if(!f.classList.contains('hidden')){fecharFormCliente();return;}if(!editandoClienteId && emPlanoGratis(usuarioAtual) && clientes.length>=LIMITES_GRATIS.clientes){alert('🆓 No Plano Grátis o limite é de '+LIMITES_GRATIS.clientes+' clientes. Assine um plano para cadastrar mais!');mostrarSecao('secPlanoApp');return;}editandoClienteId=null;document.getElementById('tituloFormCliente').innerText='➕ Nova Cliente';f.classList.remove('hidden');}
+window.toggleFormCliente=function(){let f=document.getElementById('formCliente');if(!f.classList.contains('hidden')){fecharFormCliente();return;}if(!editandoClienteId && emPlanoGratis(usuarioAtual) && clientes.length>=LIMITES_GRATIS.clientes){alert('No Plano Grátis o limite é de '+LIMITES_GRATIS.clientes+' clientes. Assine um plano para cadastrar mais!');mostrarSecao('secPlanoApp');return;}editandoClienteId=null;document.getElementById('tituloFormCliente').innerText='➕ Nova Cliente';f.classList.remove('hidden');}
 window.fecharFormCliente=function(){editandoClienteId=null;document.getElementById('nNome').value='';document.getElementById('nFone').value='';document.getElementById('nEnd').value='';document.getElementById('formCliente').classList.add('hidden');}
-window.adicionarCliente=async function(){if(!editandoClienteId && emPlanoGratis(usuarioAtual) && clientes.length>=LIMITES_GRATIS.clientes){alert('🆓 No Plano Grátis o limite é de '+LIMITES_GRATIS.clientes+' clientes. Assine um plano para cadastrar mais!');mostrarSecao('secPlanoApp');return;}let n=document.getElementById('nNome').value.trim(),f=document.getElementById('nFone').value.trim(),e=document.getElementById('nEnd').value.trim();if(!n||!f){alert('Nome e WhatsApp são obrigatórios');return}if(editandoClienteId){await updateDoc(doc(db,"revende_users",emailToId(usuarioAtual.email),"clientes",editandoClienteId),{nome:n,fone:f,end:e});alert('✅ Cliente atualizada!');}else{await addDoc(collection(db,"revende_users",emailToId(usuarioAtual.email),"clientes"),{nome:n,fone:f,end:e,criadoEm:Date.now()});alert('✅ Cliente salva!');}fecharFormCliente();await carregar();mostrarSecao('secClientes');}
+window.adicionarCliente=async function(){if(!editandoClienteId && emPlanoGratis(usuarioAtual) && clientes.length>=LIMITES_GRATIS.clientes){alert('No Plano Grátis o limite é de '+LIMITES_GRATIS.clientes+' clientes. Assine um plano para cadastrar mais!');mostrarSecao('secPlanoApp');return;}let n=document.getElementById('nNome').value.trim(),f=document.getElementById('nFone').value.trim(),e=document.getElementById('nEnd').value.trim();if(!n||!f){alert('Nome e WhatsApp são obrigatórios');return}if(editandoClienteId){await updateDoc(doc(db,"revende_users",emailToId(usuarioAtual.email),"clientes",editandoClienteId),{nome:n,fone:f,end:e});alert('✅ Cliente atualizada!');}else{await addDoc(collection(db,"revende_users",emailToId(usuarioAtual.email),"clientes"),{nome:n,fone:f,end:e,criadoEm:Date.now()});alert('✅ Cliente salva!');}fecharFormCliente();await carregar();mostrarSecao('secClientes');}
 window.abrirDetalheCliente=function(id){let c=clientes.find(x=>x._id===id);if(!c) return;clienteDetalheId=id;document.getElementById('detNomeCliente').innerText=c.nome;document.getElementById('detSubCliente').innerText='Cliente desde '+(c.criadoEm?new Date(c.criadoEm).toLocaleDateString('pt-BR'):'-');document.getElementById('detInfoCliente').innerHTML='<b>👤 Nome completo:</b> '+c.nome+'<br><b>📱 WhatsApp:</b> '+c.fone+'<br><b>📍 Endereço / Bairro:</b> '+(c.end||'Não informado')+'<br><b>📅 Cliente desde:</b> '+(c.criadoEm?new Date(c.criadoEm).toLocaleDateString('pt-BR'):'-')+'<br><b>🏷️ Sua marca:</b> '+(usuarioAtual.marca||'-')+'<br><b>🆔 Código:</b> '+c._id;let meus=pedidos.filter(p=>p.clienteId===id);let total=meus.reduce((s,p)=>s+(parseFloat(p.valor)||0),0);let pago=meus.filter(p=>p.pag==='pago').reduce((s,p)=>s+(parseFloat(p.valor)||0),0);let dev=total-pago;document.getElementById('detTotalCliente').innerText=fmt(total);document.getElementById('detPagoCliente').innerText=fmt(pago);document.getElementById('detDevendoCliente').innerText=fmt(dev);document.getElementById('detQtdPedidos').innerText=meus.length;let html='';[...meus].reverse().forEach(p=>{html+='<div class="pedido"><b>💄 '+p.produto+'</b> - <span class="'+(p.pag==='pago'?'badge-green':'badge-red')+'">'+(p.pag==='pago'?'✅ PAGO':'💸 DEVENDO')+'</span><br><small>💰 '+fmt(p.valor)+' | 🔢 '+(p.parcelas||'1x')+'</small><br><small>📅 Entrega: '+fmtDataBR(p.dataEntrega)+' | 💰 Pagamento: '+fmtDataBR(p.dataPagamento)+'</small><br><small>📝 '+(p.obs||'Sem obs')+'</small><br><div class="linha"><button class="small green" onclick="togglePagPedido(\''+p._id+'\');abrirDetalheCliente(\''+id+'\')">'+(p.pag==='pago'?'Marcar Devendo':'Marcar Pago')+'</button><button class="small orange" onclick="cobrarCliente(\''+p.clienteFone+'\',\''+p.clienteNome+'\',\''+p.valor+'\',\''+p.produto+'\')">💰 Cobrar</button></div></div>';});document.getElementById('detPedidosCliente').innerHTML=html||'<p>Nenhum pedido ainda.</p>';mostrarSecao('secDetalheCliente');}
 window.whatsClienteDetalhe=function(){let c=clientes.find(x=>x._id===clienteDetalheId);if(!c) return;window.open('https://wa.me/55'+c.fone.replace(/\D/g,'')+'?text='+encodeURIComponent('Oi '+c.nome+'! 💄 Tudo bem?'),'_blank');}
 window.cobrarClienteDetalhe=function(){let c=clientes.find(x=>x._id===clienteDetalheId);if(!c) return;let dev=pedidos.filter(p=>p.clienteId===clienteDetalheId&&p.pag!=='pago').reduce((s,p)=>s+(parseFloat(p.valor)||0),0);if(dev<=0){alert('Ela não tá devendo nada! ✅');return;}cobrarCliente(c.fone,c.nome,dev,'seus pedidos');}
 window.editarClienteDetalhe=function(){let c=clientes.find(x=>x._id===clienteDetalheId);if(!c) return;editandoClienteId=c._id;document.getElementById('nNome').value=c.nome;document.getElementById('nFone').value=c.fone;document.getElementById('nEnd').value=c.end||'';document.getElementById('tituloFormCliente').innerText='✏️ Editando: '+c.nome;document.getElementById('formCliente').classList.remove('hidden');mostrarSecao('secClientes');}
 window.excluirClienteDetalhe=async function(){if(!confirm('Excluir essa cliente e todos os pedidos dela?')) return;await deleteDoc(doc(db,"revende_users",emailToId(usuarioAtual.email),"clientes",clienteDetalheId));let meus=pedidos.filter(p=>p.clienteId===clienteDetalheId);for(let p of meus){await deleteDoc(doc(db,"revende_users",emailToId(usuarioAtual.email),"pedidos",p._id));}clienteDetalheId=null;await carregar();mostrarSecao('secClientes');alert('Excluída!');}
 async function carregar(){if(!usuarioAtual) return;let s1=await getDocs(collection(db,"revende_users",emailToId(usuarioAtual.email),"clientes"));clientes=[];s1.forEach(d=>{let x=d.data();x._id=d.id;clientes.push(x)});let s2=await getDocs(collection(db,"revende_users",emailToId(usuarioAtual.email),"pedidos"));pedidos=[];s2.forEach(d=>{let x=d.data();x._id=d.id;pedidos.push(x)});await carregarCatalogos();listar()}
-window.salvarPedido=async function(){if(emPlanoGratis(usuarioAtual) && pedidos.length>=LIMITES_GRATIS.pedidos){alert('🆓 No Plano Grátis o limite é de '+LIMITES_GRATIS.pedidos+' pedidos. Assine um plano para registrar mais!');mostrarSecao('secPlanoApp');return;}let cli=document.getElementById('pedCliente').value,prod=document.getElementById('pedProduto').value.trim(),val=parseFloat(document.getElementById('pedValor').value)||0,pag=document.getElementById('pedPag').value,obs=document.getElementById('pedObs').value.trim(),dataEntrega=document.getElementById('pedDataEntrega').value,dataPagamento=document.getElementById('pedDataPagamento').value,parcelas=document.getElementById('pedParcelas').value;if(!cli||!prod||!val){alert('Escolhe cliente, produto e valor');return}let c=clientes.find(x=>x._id===cli);await addDoc(collection(db,"revende_users",emailToId(usuarioAtual.email),"pedidos"),{clienteId:cli,clienteNome:c?c.nome:'',clienteFone:c?c.fone:'',produto:prod,valor:val,pag:pag,obs:obs,dataEntrega:dataEntrega||'',dataPagamento:dataPagamento||'',parcelas:parcelas||'1x',criadoEm:Date.now()});document.getElementById('pedProduto').value='';document.getElementById('pedValor').value='';document.getElementById('pedDataEntrega').value='';document.getElementById('pedDataPagamento').value='';document.getElementById('pedParcelas').value='1x';await carregar();mostrarSecao('secPedidos');alert('✅ Pedido salvo!')}
+window.salvarPedido=async function(){if(emPlanoGratis(usuarioAtual) && pedidos.length>=LIMITES_GRATIS.pedidos){alert('No Plano Grátis o limite é de '+LIMITES_GRATIS.pedidos+' pedidos. Assine um plano para registrar mais!');mostrarSecao('secPlanoApp');return;}let cli=document.getElementById('pedCliente').value,prod=document.getElementById('pedProduto').value.trim(),val=parseFloat(document.getElementById('pedValor').value)||0,pag=document.getElementById('pedPag').value,obs=document.getElementById('pedObs').value.trim(),dataEntrega=document.getElementById('pedDataEntrega').value,dataPagamento=document.getElementById('pedDataPagamento').value,parcelas=document.getElementById('pedParcelas').value;if(!cli||!prod||!val){alert('Escolhe cliente, produto e valor');return}let c=clientes.find(x=>x._id===cli);await addDoc(collection(db,"revende_users",emailToId(usuarioAtual.email),"pedidos"),{clienteId:cli,clienteNome:c?c.nome:'',clienteFone:c?c.fone:'',produto:prod,valor:val,pag:pag,obs:obs,dataEntrega:dataEntrega||'',dataPagamento:dataPagamento||'',parcelas:parcelas||'1x',criadoEm:Date.now()});document.getElementById('pedProduto').value='';document.getElementById('pedValor').value='';document.getElementById('pedDataEntrega').value='';document.getElementById('pedDataPagamento').value='';document.getElementById('pedParcelas').value='1x';await carregar();mostrarSecao('secPedidos');alert('✅ Pedido salvo!')}
 window.togglePagPedido=async function(id){let p=pedidos.find(x=>x._id===id);await updateDoc(doc(db,"revende_users",emailToId(usuarioAtual.email),"pedidos",id),{pag:p.pag==='pago'?'devendo':'pago'});await carregar()}
 window.excluirPedido=async function(id){if(!confirm('Excluir pedido?'))return;await deleteDoc(doc(db,"revende_users",emailToId(usuarioAtual.email),"pedidos",id));await carregar()}
 window.cobrarCliente=async function(fone,nome,valor,produto){let p=pedidos.find(x=>x.clienteFone===fone&&x.produto===produto);let extra='';if(p){extra='\n📅 Entrega: '+fmtDataBR(p.dataEntrega)+'\n💰 Pagamento: '+fmtDataBR(p.dataPagamento)+'\n🔢 Parcelas: '+(p.parcelas||'1x');}let msg='Oi '+nome+'! 💄 Tudo bem? Passando pra lembrar do seu pedido: '+produto+' - '+fmt(valor)+extra+'\n💸 Consegue acertar pra mim? Obrigada! 💖';window.open('https://wa.me/55'+fone.replace(/\D/g,'')+'?text='+encodeURIComponent(msg),'_blank')}
 window.abrirApp=async function(n,w,m){if(verificarBloqueio()) return;document.getElementById('nomeUser').innerText=n;document.getElementById('whatsUser').innerText=w;document.getElementById('marcaUser').innerText=m;mostrar('telaApp');mostrarSecao('secHomeApp');await carregar()}
 window.atualizarPendentes=function(){let devendo=pedidos.filter(p=>p.pag!=='pago');let total=devendo.reduce((s,p)=>s+(parseFloat(p.valor)||0),0);let clientesDevendo=[...new Set(devendo.map(p=>p.clienteId))].length;document.getElementById('pendenteTotalTxt').innerText=fmt(total);document.getElementById('pendenteQtdTxt').innerText=clientesDevendo;let html='';[...devendo].reverse().forEach(p=>{html+='<div class="pedido" style="border-left:4px solid #f97316"><b>👤 '+p.clienteNome+'</b> - <span class="badge-red">💸 DEVENDO</span><br><small>💄 '+p.produto+' | 💰 '+fmt(p.valor)+' | 🔢 '+(p.parcelas||'1x')+'</small><br><small>📅 Entrega: '+fmtDataBR(p.dataEntrega)+' | 💰 Pagamento: '+fmtDataBR(p.dataPagamento)+'</small><br><div class="linha"><button class="small green" onclick="togglePagPedido(\''+p._id+'\');atualizarPendentes()">✅ Marcar como Pago</button><button class="small orange" onclick="cobrarCliente(\''+p.clienteFone+'\',\''+p.clienteNome+'\',\''+p.valor+'\',\''+p.produto+'\')">💰 Cobrar</button><button class="small" style="background:#db2777" onclick="abrirDetalheCliente(\''+p.clienteId+'\')">👁️ Ver Cliente</button></div></div>';});document.getElementById('listaPendentes').innerHTML=html||'<div class="box" style="text-align:center;background:#f0fdf4"><div style="font-size:36px">🎉</div><b>Ninguém te devendo!</b><br><small>Você recebeu tudo!</small></div>';}
-window.cobrarTodosPendentes=function(){if(emPlanoGratis(usuarioAtual)){alert('🆓 Cobrança em lote é recurso dos planos pagos. No Plano Grátis você pode cobrar cada cliente individualmente ou assinar um plano!');mostrarSecao('secPlanoApp');return;}let devendo=pedidos.filter(p=>p.pag!=='pago');if(devendo.length===0){alert('Ninguém devendo! 🎉');return;}let total=devendo.reduce((s,p)=>s+(parseFloat(p.valor)||0),0);if(!confirm('Cobrar '+devendo.length+' pedidos pendentes? Total: '+fmt(total))) return;devendo.forEach((p,i)=>{setTimeout(()=>{let msg='Oi '+p.clienteNome+'! 💄 Lembrete: '+p.produto+' - '+fmt(p.valor)+' | 📅 Entrega: '+fmtDataBR(p.dataEntrega)+' | 💰 Pagamento: '+fmtDataBR(p.dataPagamento)+' | 🔢 '+(p.parcelas||'1x')+'\nConsegue acertar? Obrigada! 💖';window.open('https://wa.me/55'+p.clienteFone.replace(/\D/g,'')+'?text='+encodeURIComponent(msg),'_blank');},i*1200);});}
+window.cobrarTodosPendentes=function(){if(emPlanoGratis(usuarioAtual)){alert('Cobrança em lote é recurso dos planos pagos. No Plano Grátis você pode cobrar cada cliente individualmente ou assinar um plano!');mostrarSecao('secPlanoApp');return;}let devendo=pedidos.filter(p=>p.pag!=='pago');if(devendo.length===0){alert('Ninguém devendo! 🎉');return;}let total=devendo.reduce((s,p)=>s+(parseFloat(p.valor)||0),0);if(!confirm('Cobrar '+devendo.length+' pedidos pendentes? Total: '+fmt(total))) return;devendo.forEach((p,i)=>{setTimeout(()=>{let msg='Oi '+p.clienteNome+'! 💄 Lembrete: '+p.produto+' - '+fmt(p.valor)+' | 📅 Entrega: '+fmtDataBR(p.dataEntrega)+' | 💰 Pagamento: '+fmtDataBR(p.dataPagamento)+' | 🔢 '+(p.parcelas||'1x')+'\nConsegue acertar? Obrigada! 💖';window.open('https://wa.me/55'+p.clienteFone.replace(/\D/g,'')+'?text='+encodeURIComponent(msg),'_blank');},i*1200);});}
 function listar(){let busca=(document.getElementById('buscaCliente').value||'').toLowerCase();let total=0,pago=0,dev=0;pedidos.forEach(p=>{total+=parseFloat(p.valor)||0;if(p.pag==='pago')pago+=parseFloat(p.valor)||0;else dev+=parseFloat(p.valor)||0});document.getElementById('cxTotal').innerText=fmt(total);document.getElementById('cxPago').innerText=fmt(pago);document.getElementById('cxDevendo').innerText=fmt(dev);let htmlC='';clientes.filter(c=>!busca||c.nome.toLowerCase().includes(busca)).forEach(c=>{let totCliente=pedidos.filter(p=>p.clienteId===c._id).reduce((s,p)=>s+(parseFloat(p.valor)||0),0);let devCliente=pedidos.filter(p=>p.clienteId===c._id&&p.pag!=='pago').reduce((s,p)=>s+(parseFloat(p.valor)||0),0);htmlC+='<div class="cliente" style="cursor:pointer" onclick="abrirDetalheCliente(\''+c._id+'\')"><b>👤 '+c.nome+'</b> <span style="float:right">👁️ Ver tudo ›</span><br><small>📱 '+c.fone+' | 📍 '+(c.end||'-')+'</small><br><small>🛍️ Total: '+fmt(totCliente)+' | 💸 Devendo: <b style="color:#dc2626">'+fmt(devCliente)+'</b></small><br><div class="linha"><button class="small green" onclick="event.stopPropagation();cobrarCliente(\''+c.fone+'\',\''+c.nome+'\',\''+devCliente+'\',\'seus pedidos\')">💰 Cobrar</button><button class="small" style="background:#25D366" onclick="event.stopPropagation();window.open(\'https://wa.me/55'+c.fone.replace(/\D/g,'')+'?text=\'+encodeURIComponent(\'Oi '+c.nome+'! 💄\'))">📱 WhatsApp</button></div></div>'});document.getElementById('listaClientes').innerHTML=htmlC||'<p>Nenhuma cliente ainda.</p>';let sel=document.getElementById('pedCliente');sel.innerHTML='';clientes.forEach(c=>sel.innerHTML+='<option value="'+c._id+'">'+c.nome+'</option>');let htmlP='';[...pedidos].reverse().forEach(p=>{htmlP+='<div class="pedido"><b>👤 '+p.clienteNome+'</b> - <span class="'+(p.pag==='pago'?'badge-green':'badge-red')+'">'+(p.pag==='pago'?'✅ PAGO':'💸 DEVENDO')+'</span><br><small>💄 '+p.produto+' | 💰 '+fmt(p.valor)+' | 🔢 '+(p.parcelas||'1x')+'</small><br><small>📅 Entrega: '+fmtDataBR(p.dataEntrega)+' | 💰 Pagamento: '+fmtDataBR(p.dataPagamento)+'</small><br><small>📝 '+(p.obs||'')+'</small><br><div class="linha"><button class="small green" onclick="togglePagPedido(\''+p._id+'\')">'+(p.pag==='pago'?'Marcar Devendo':'Marcar Pago')+'</button><button class="small orange" onclick="cobrarCliente(\''+p.clienteFone+'\',\''+p.clienteNome+'\',\''+p.valor+'\',\''+p.produto+'\')">💰 Cobrar</button><button class="small red" onclick="excluirPedido(\''+p._id+'\')">🗑️</button></div></div>'});document.getElementById('listaPedidos').innerHTML=htmlP||'<p>Nenhum pedido ainda.</p>';document.getElementById('listaHome').innerHTML=htmlP||'<p>Nenhum pedido ainda.</p>';document.getElementById('listaCaixa').innerHTML=htmlP||'<p>Nada ainda.</p>';if(!document.getElementById('secPendentes').classList.contains('hidden')) atualizarPendentes();}
 window.listar=listar;
 document.getElementById('cadSenhaConfirm').addEventListener('input',function(){let s=document.getElementById('cadSenha').value;let sc=this.value;let msg=document.getElementById('msgSenhaConfirm');if(!sc){msg.innerText='';this.style.border='1px solid #e4e4e7';return;}if(s===sc){msg.innerText='✅ Senhas iguais!';msg.style.color='green';this.style.border='2px solid green';}else{msg.innerText='❌ Senhas diferentes';msg.style.color='red';this.style.border='2px solid red';}});
