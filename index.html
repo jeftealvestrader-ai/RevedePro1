@@ -324,6 +324,12 @@ button.small{
   margin:12px 0;
   text-align:center;
 }
+.pix-area-dinamica{
+  background:transparent;
+  border:0;
+  padding:0;
+  margin:0;
+}
 .pix-codigo{
   word-break:break-all;
   font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
@@ -546,7 +552,7 @@ button.small{
 <div class="termos-box">
   <b>📄 Termos e Privacidade - RevendePro</b><br><br>
   <b>1. Uso do App:</b> O RevendePro organiza clientes, pedidos, fiado, parcelas, cobranças no WhatsApp e catálogos da revendedora.<br>
-  <b>2. Planos e Limites:</b> Você conta com 7 dias grátis ou Plano Grátis com limites (até 15 clientes, 20 pedidos e 2 catálogos). Para uso ilimitado, há os planos Teste R$ 1,00, Mensal (R$ 19,90), Anual (R$ 190,00) e Vitalício (R$ 450,00).<br>
+  <b>2. Planos e Limites:</b> Você conta com 7 dias grátis ou Plano Grátis com limites (até 15 clientes, 20 pedidos e 2 catálogos). Para uso ilimitado, há os planos Teste R$ 1,00, Mensal (R$ 19,90), Anual (R$ 199,00) e Vitalício (R$ 450,00).<br>
   <b>3. Privacidade:</b> Seus dados e os de suas clientes ficam vinculados à sua conta e não são vendidos a terceiros.<br>
   <b>4. Suporte:</b> Dúvidas pelo WhatsApp 15 93500-4144 ou e-mail contato@appnex.app.br.
 </div>
@@ -570,14 +576,14 @@ button.small{
 
 <div class="box" style="background:#fdf2f8;border-color:#fbcfe8;text-align:left">
   <b>🛠️ Editar e Mostrar/Ocultar Planos</b><br>
-  <small style="color:#831843">Escolha se cada plano aparece ou fica oculto para as usuárias e edite preço, nome e validade.</small>
+  <small style="color:#831843">Escolha se cada plano aparece ou fica oculto para as usuárias e edite preço, nome, link e validade.</small>
   <div id="editorPlanosAdmin"></div>
   <button class="green" style="margin-top:10px" onclick="salvarConfigPlanosAdmin()">💾 SALVAR CONFIGURAÇÃO DOS PLANOS</button>
   <p id="msgConfigPlanosAdmin" style="color:#15803d;font-weight:600;text-align:left;margin-top:6px"></p>
 </div>
 
 <div class="box" style="background:#f0f9ff;border-color:#bae6fd;text-align:left"><b>💳 Pagamentos / Status no Firestore</b><br><small style="color:#0369a1">Acompanhe cobranças pendentes e confirmadas via Make + Firestore</small><div id="listaPagamentosAdmin" style="margin-top:8px"></div></div>
-<div class="box" style="background:#fffbeb;border-color:#fde68a;text-align:center"><b>🎲 Gerador de Código</b><br><small>Escolha o plano e gere o código pra liberar a cliente</small><br><select id="tipoCodigoGerador" style="margin-top:8px"><option value="TESTE1REAL">🧪 TESTE R$ 1,00 - R$ 1,00 - 1 dia</option><option value="MENSAL">📅 MENSAL - R$ 19,90 - 30 dias</option><option value="ANUAL">📅 ANUAL - R$ 190 - 365 dias</option><option value="VITALICIO">♾️ VITALICIO - R$ 450 - Pra sempre</option></select><input id="whatsCodigoGerador" placeholder="📱 WhatsApp da cliente pra mandar o código (ex: 15935004144)"><button style="background:#f97316;margin-top:8px" onclick="gerarCodigoAleatorio()">🎲 GERAR CÓDIGO</button><div id="boxCodigoAleatorio" style="display:none;margin-top:12px;background:#fff;padding:14px;border-radius:14px;border:1px solid #fde68a"><span>Seu código:</span><br><span id="codigoAleatorioTxt" style="font-size:26px;font-weight:800;color:#db2777">-</span><br><br><button class="small green" onclick="copiarCodigoAleatorio()">📋 COPIAR</button> <button class="small" style="background:#25D366" onclick="mandarCodigoWhatsGerador()">📱 MANDA CÓDIGO PELO WHATSAPP</button></div></div>
+<div class="box" style="background:#fffbeb;border-color:#fde68a;text-align:center"><b>🎲 Gerador de Código</b><br><small>Escolha o plano e gere o código pra liberar a cliente</small><br><select id="tipoCodigoGerador" style="margin-top:8px"><option value="TESTE1REAL">🧪 TESTE R$ 1,00 - R$ 1,00 - 1 dia</option><option value="MENSAL">📅 MENSAL - R$ 19,90 - 30 dias</option><option value="ANUAL">📅 ANUAL - R$ 199,00 - 365 dias</option><option value="VITALICIO">♾️ VITALICIO - R$ 450,00 - Pra sempre</option></select><input id="whatsCodigoGerador" placeholder="📱 WhatsApp da cliente pra mandar o código (ex: 15935004144)"><button style="background:#f97316;margin-top:8px" onclick="gerarCodigoAleatorio()">🎲 GERAR CÓDIGO</button><div id="boxCodigoAleatorio" style="display:none;margin-top:12px;background:#fff;padding:14px;border-radius:14px;border:1px solid #fde68a"><span>Seu código:</span><br><span id="codigoAleatorioTxt" style="font-size:26px;font-weight:800;color:#db2777">-</span><br><br><button class="small green" onclick="copiarCodigoAleatorio()">📋 COPIAR</button> <button class="small" style="background:#25D366" onclick="mandarCodigoWhatsGerador()">📱 MANDA CÓDIGO PELO WHATSAPP</button></div></div>
 <div class="box"><b>🔍 Buscar Revendedora</b><input id="buscaAdmin" placeholder="🔍 Nome ou e-mail..." oninput="listarClientesAdmin()"><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button class="small gray" onclick="filtroAdmin='todos';listarClientesAdmin()">Todos</button><button class="small green" onclick="filtroAdmin='pagas';listarClientesAdmin()">✅ Pagas</button><button class="small orange" onclick="filtroAdmin='teste';listarClientesAdmin()">🔒 Teste</button></div></div>
 <div id="listaClientesAdmin"></div>
 <button class="gray" style="margin-top:10px" onclick="mostrar('telaHome')">🏠 VOLTAR</button>
@@ -632,21 +638,24 @@ button.small{
     <b>👤 Recebedor:</b> JEFTE ALVES DA SILVA<br>
     <b>💰 Valor:</b> <span id="valorPagamentoPlano" style="font-size:22px;font-weight:800;color:#16a34a"></span><br>
     <small id="validadePagamentoPlano" style="color:#71717a"></small><br>
-    <small style="color:#0369a1;display:block;margin-top:4px">Ref.: <b id="refPagamentoPlano">-</b> • Status: <b id="statusPagamentoPlano">PENDENTE</b></small>
 
-    <div id="boxQrCodePix" class="hidden" style="margin:14px auto 10px;display:flex;flex-direction:column;align-items:center;gap:6px">
-      <img id="imgQrCodePix" alt="QR Code PIX" style="width:190px;height:190px;border-radius:12px;border:1px solid #bae6fd;background:#fff;padding:8px">
-      <small style="color:#0369a1">Escaneie o QR Code no app do seu banco ou use o Copia e Cola abaixo</small>
+    <div id="areaPixCarregado" class="pix-area-dinamica hidden" style="margin-top:10px">
+      <small style="color:#0369a1;display:block;margin-bottom:6px">Ref.: <b id="refPagamentoPlano">-</b> • Status: <b id="statusPagamentoPlano">PENDENTE</b></small>
+
+      <div id="boxQrCodePix" class="hidden" style="margin:12px auto 10px;display:flex;flex-direction:column;align-items:center;gap:6px">
+        <img id="imgQrCodePix" alt="QR Code PIX" style="width:190px;height:190px;border-radius:12px;border:1px solid #bae6fd;background:#fff;padding:8px">
+        <small style="color:#0369a1">Escaneie o QR Code no app do seu banco ou use o Copia e Cola abaixo</small>
+      </div>
+
+      <b>🔑 PIX COPIA E COLA:</b>
+      <div class="pix-codigo" id="codigoPixPlano"></div>
+      <button id="btnCopiarPixDinamico" style="background:#0284c7;margin-top:10px" onclick="copiarPixPlano()">📋 COPIAR CÓDIGO PIX</button>
     </div>
-
-    <b>🔑 PIX COPIA E COLA:</b>
-    <div class="pix-codigo" id="codigoPixPlano"></div>
   </div>
-  <button style="background:#0284c7" onclick="copiarPixPlano()">📋 COPIAR CÓDIGO PIX</button>
-  <p id="msgPixPlano" style="color:#0284c7;font-weight:600"></p>
+  <button id="btnLinkMercadoPago" class="outline" style="margin-top:8px" onclick="abrirLinkCheckoutPlano()">💳 PAGAR NO LINK MERCADO PAGO</button>
+  <p id="msgPixPlano" class="hidden" style="color:#0284c7;font-weight:600;background:transparent"></p>
 </div>
-<div class="box" style="text-align:left"><b>🔄 Confirmação via Mercado Pago + Make + Firestore:</b><br>1️⃣ Escaneie o QR Code ou copie o código PIX e realize o pagamento no seu banco<br>2️⃣ O Mercado Pago notifica o <b>Make</b>, e o app também verifica se o pagamento é verdadeiro (`approved`)<br>3️⃣ Clique em <b>CONSULTAR STATUS DO PLANO</b> para validar e liberar automaticamente</div>
-<button class="green" onclick="verificarStatusPagamentoNoFirestore()">🔄 CONSULTAR STATUS DO PLANO</button>
+<div class="box" style="text-align:center"><b>🔒 Pagamento seguro via Mercado Pago</b></div>
 <button class="green" style="background:#25D366;margin-top:8px" onclick="jaPagueiPlano()">📱 MANDA COMPROVANTE NO WHATSAPP</button>
 <button class="gray" style="margin-top:8px" onclick="mostrar('telaPlanos')">⬅ VOLTAR P/ PLANOS</button>
 <button class="gray" style="margin-top:8px" onclick="voltarParaHomeInicial()">🏠 VOLTAR PARA HOME INICIAL</button>
@@ -706,7 +715,7 @@ button.small{
 
 <div id="listaPlanosAppSecao"></div>
 
-<div class="box" style="text-align:center"><b>🔄 Pagamento verificado via Make + Firestore</b><br><small>O plano só é liberado quando o pagamento é confirmado como verdadeiro (`approved` / `PAGO`).</small></div>
+<div class="box" style="text-align:center"><b>🔒 Pagamento seguro via Mercado Pago</b></div>
 <button class="gray" style="margin-top:8px" onclick="mostrarSecao('secHomeApp')">🏠 VOLTAR</button>
 </div>
 
@@ -757,7 +766,7 @@ button.small{
 <button class="gray" style="margin-top:8px" onclick="mostrarSecao('secHomeApp')">🏠 VOLTAR</button>
 </div>
 
-<div id="secTermos" class="hidden"><div style="text-align:center"><div style="width:68px;height:68px;background:#eff6ff;border:1px solid #dbeafe;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto">📄</div><h2>Termos e Privacidade</h2><p>RevendePro • Última atualização: 28/11/2026</p></div><div class="box" style="text-align:left"><b>1. O que é o RevendePro?</b><br><small>App para revendedoras de catálogo controlarem clientes, pedidos, fiado, datas de entrega e pagamento.</small><br><br><b>2. Plano Grátis e Teste Grátis</b><br><small>Você conta com 7 dias grátis para experimentar e também pode utilizar o Plano Grátis com limites (até 15 clientes, 20 pedidos e 2 catálogos). Para uso ilimitado, há opções como Teste R$ 1,00, Mensal (R$ 19,90/mês), Anual (R$ 190/ano) ou Vitalício (R$ 450 único).</small><br><br><b>3. Seus Dados e Privacidade</b><br><small>Seus dados e os das suas clientes ficam salvos na sua conta e só você tem acesso. Não vendemos nem compartilhamos seus dados comerciais com terceiros.</small><br><br><b>4. Pagamento</b><br><small>Pagamento via PIX com confirmação via Make + Firestore ou envio de comprovante pelo WhatsApp 15 93500-4144. Sem reembolso após liberação, exceto em caso de falha do app.</small><br><br><b>5. Cancelamento</b><br><small>Planos por período: você pode cancelar quando quiser, é só chamar no suporte. Plano Vitalício: acesso pra sempre.</small><br><br><b>6. Responsabilidade</b><br><small>O app é uma ferramenta de controle. A cobrança e o recebimento são de responsabilidade da revendedora.</small><br><br><b>7. Suporte</b><br><small>Dúvidas? WhatsApp 15 93500-4144 • contato@appnex.app.br • Seg a Sáb, 8h às 20h</small></div><div style="text-align:center"><small>Ao usar o RevendePro, você concorda com estes termos e políticas de privacidade.</small></div><button class="gray" style="margin-top:10px" onclick="mostrarSecao('secHomeApp')">🏠 VOLTAR</button></div>
+<div id="secTermos" class="hidden"><div style="text-align:center"><div style="width:68px;height:68px;background:#eff6ff;border:1px solid #dbeafe;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto">📄</div><h2>Termos e Privacidade</h2><p>RevendePro • Última atualização: 30/11/2026</p></div><div class="box" style="text-align:left"><b>1. O que é o RevendePro?</b><br><small>App para revendedoras de catálogo controlarem clientes, pedidos, fiado, datas de entrega e pagamento.</small><br><br><b>2. Plano Grátis e Teste Grátis</b><br><small>Você conta com 7 dias grátis para experimentar e também pode utilizar o Plano Grátis com limites (até 15 clientes, 20 pedidos e 2 catálogos). Para uso ilimitado, há opções como Teste R$ 1,00, Mensal (R$ 19,90/mês), Anual (R$ 199/ano) ou Vitalício (R$ 450 único).</small><br><br><b>3. Seus Dados e Privacidade</b><br><small>Seus dados e os das suas clientes ficam salvos na sua conta e só você tem acesso. Não vendemos nem compartilhamos seus dados comerciais com terceiros.</small><br><br><b>4. Pagamento</b><br><small>Pagamento via PIX ou checkout Mercado Pago com confirmação via Make + Firestore ou envio de comprovante pelo WhatsApp 15 93500-4144. Sem reembolso após liberação, exceto em caso de falha do app.</small><br><br><b>5. Cancelamento</b><br><small>Planos por período: você pode cancelar quando quiser, é só chamar no suporte. Plano Vitalício: acesso pra sempre.</small><br><br><b>6. Responsabilidade</b><br><small>O app é uma ferramenta de controle. A cobrança e o recebimento são de responsabilidade da revendedora.</small><br><br><b>7. Suporte</b><br><small>Dúvidas? WhatsApp 15 93500-4144 • contato@appnex.app.br • Seg a Sáb, 8h às 20h</small></div><div style="text-align:center"><small>Ao usar o RevendePro, você concorda com estes termos e políticas de privacidade.</small></div><button class="gray" style="margin-top:10px" onclick="mostrarSecao('secHomeApp')">🏠 VOLTAR</button></div>
 
 </div>
 
@@ -770,9 +779,14 @@ const FONE_SUPORTE_WA = "5515935004144";
 const MAKE_CRIAR_PIX_URL = "https://hook.eu1.make.com/y2hs287q77pxvwucwch5m2iusbjgixxx";
 const MAKE_CONFIRMAR_PIX_URL = "https://hook.eu1.make.com/y2hs287q77pxvwucwch5m2iusbjgixxx";
 
+const LINK_MP_1_REAL = "https://mpago.la/2pQvXoA";
+const LINK_MP_MENSAL = "https://mpago.la/1RrYcvq";
+const LINK_MP_ANUAL = "https://mpago.la/2rtn8VP";
+const LINK_MP_VITALICIO = "https://mpago.la/1YwaLNp";
+
 const PIX_TESTE_1_REAL = "00020126580014br.gov.bcb.pix0136e72ca7cb-2825-4134-bed9-bfc9090b549052040000530398654041.005802BR5920JEFTE ALVES DA SILVA6009Sao Paulo62230519daqr17274583454551163041A2B";
 const PIX_MENSAL = "00020126580014br.gov.bcb.pix0136e72ca7cb-2825-4134-bed9-bfc9090b5490520400005303986540519.905802BR5920JEFTE ALVES DA SILVA6009Sao Paulo62230519daqr172745834551163048F4A";
-const PIX_ANUAL = "00020126580014br.gov.bcb.pix0136e72ca7cb-2825-4134-bed9-bfc9090b54905204000053039865406190.005802BR5920JEFTE ALVES DA SILVA6009Sao Paulo62230519daqr1727458345905476304BDC7";
+const PIX_ANUAL = "00020126580014br.gov.bcb.pix0136e72ca7cb-2825-4134-bed9-bfc9090b54905204000053039865406199.005802BR5920JEFTE ALVES DA SILVA6009Sao Paulo62230519daqr1727458345905476304BDC7";
 const PIX_VITALICIO = "00020126580014br.gov.bcb.pix0136e72ca7cb-2825-4134-bed9-bfc9090b54905204000053039865406450.005802BR5920JEFTE ALVES DA SILVA6009Sao Paulo62230519daqr172745834640621630410CE";
 
 const PLANOS_PADRAO = {
@@ -793,6 +807,7 @@ const PLANOS_PADRAO = {
       "⏳ Válido por 1 dia corrido"
     ],
     pix: PIX_TESTE_1_REAL,
+    checkoutUrl: LINK_MP_1_REAL,
     dias: 1,
     validadeTxt: "⏳ Vale por 1 dia",
     visivel: true,
@@ -816,6 +831,7 @@ const PLANOS_PADRAO = {
       "⏳ Renovação a cada 30 dias via PIX"
     ],
     pix: PIX_MENSAL,
+    checkoutUrl: LINK_MP_MENSAL,
     dias: 30,
     validadeTxt: "⏳ Vale por 30 dias",
     visivel: true,
@@ -823,21 +839,22 @@ const PLANOS_PADRAO = {
   },
   anual: {
     key: "anual",
-    nome: "📅 ANUAL - R$ 190,00",
+    nome: "📅 ANUAL - R$ 199,00",
     tituloCurto: "📅 Anual",
     tipo: "ANUAL",
-    valorNum: 190.00,
+    valorNum: 199.00,
     periodoTxt: "/ ano",
     badgeTxt: "ECONOMIA • 365 DIAS",
     badgeClass: "badge-orange",
     corValor: "#ea580c",
-    subtitulo: "Equivalente a ~R$ 15,83/mês com 2 meses de economia frente ao mensal.",
+    subtitulo: "Acesso completo por 12 meses sem preocupação mensal.",
     beneficios: [
       "✅ Tudo do plano Mensal completo",
       "✅ 365 dias de acesso contínuo sem se preocupar todo mês",
       "✅ Suporte direto via WhatsApp em horário comercial"
     ],
     pix: PIX_ANUAL,
+    checkoutUrl: LINK_MP_ANUAL,
     dias: 365,
     validadeTxt: "⏳ Vale por 365 dias (1 ano)",
     visivel: true,
@@ -860,6 +877,7 @@ const PLANOS_PADRAO = {
       "✅ Atualizações contínuas do sistema e suporte prioritário"
     ],
     pix: PIX_VITALICIO,
+    checkoutUrl: LINK_MP_VITALICIO,
     dias: 0,
     validadeTxt: "♾️ Pra sempre, nunca vence",
     visivel: true,
@@ -897,26 +915,56 @@ let EMAIL_ADM = "jefaotransportetatui@gmail.com";
 
 function emailToId(e){return e.toLowerCase().trim().replace(/[^a-z0-9]/g,'_')}
 function fmt(v){return 'R$ '+(parseFloat(v)||0).toFixed(2).replace('.',',')}
-function atualizarQrCodePix(codigoPix, qrBase64 = ""){
+function atualizarVisibilidadeAreaPix(codigoPix, qrBase64 = "", msgErro = ""){
+  let areaDinamica = document.getElementById('areaPixCarregado');
   let box = document.getElementById('boxQrCodePix');
   let img = document.getElementById('imgQrCodePix');
-  if(!img || !box) return;
-  let base64Limpo = (qrBase64 || '').trim();
-  if(base64Limpo){
-    img.src = base64Limpo.startsWith('data:image')
-      ? base64Limpo
-      : 'data:image/png;base64,' + base64Limpo;
-    box.classList.remove('hidden');
-    return;
-  }
+  let msgEl = document.getElementById('msgPixPlano');
+  let codigoEl = document.getElementById('codigoPixPlano');
+
   let texto = (codigoPix || '').trim();
-  if(!texto){
-    img.removeAttribute('src');
-    box.classList.add('hidden');
+  let base64Limpo = (qrBase64 || '').trim();
+  let temPix = Boolean(texto || base64Limpo);
+
+  if(areaDinamica){
+    areaDinamica.classList.toggle('hidden', !temPix);
+  }
+
+  if(!temPix){
+    if(codigoEl) codigoEl.innerText = '';
+    if(img) img.removeAttribute('src');
+    if(box) box.classList.add('hidden');
+    if(msgEl){
+      msgEl.innerText = '';
+      msgEl.classList.add('hidden');
+    }
     return;
   }
-  img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data=' + encodeURIComponent(texto);
-  box.classList.remove('hidden');
+
+  if(codigoEl) codigoEl.innerText = texto;
+  if(img && box){
+    if(base64Limpo){
+      img.src = base64Limpo.startsWith('data:image')
+        ? base64Limpo
+        : 'data:image/png;base64,' + base64Limpo;
+      box.classList.remove('hidden');
+    }else if(texto){
+      img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data=' + encodeURIComponent(texto);
+      box.classList.remove('hidden');
+    }else{
+      img.removeAttribute('src');
+      box.classList.add('hidden');
+    }
+  }
+  if(msgEl){
+    if(msgErro){
+      msgEl.innerText = msgErro;
+      msgEl.classList.remove('hidden');
+    }else{
+      msgEl.innerText = '';
+      msgEl.classList.add('hidden');
+    }
+  }
 }
 function obterValorNumericoPlano(p){
   if(!p) return 0;
@@ -1007,6 +1055,7 @@ function normalizarPlanoObj(key, base, custom){
   p.dias = parseInt(p.dias, 10);
   if (isNaN(p.dias) || p.dias < 0) p.dias = base.dias;
   p.visivel = p.visivel !== false;
+  p.checkoutUrl = (p.checkoutUrl || base.checkoutUrl || '').trim();
   if(!p.tituloCurto) p.tituloCurto = p.nome;
   if(!p.beneficios || !Array.isArray(p.beneficios)) p.beneficios = [...base.beneficios];
   return p;
@@ -1169,6 +1218,8 @@ function renderizarEditorPlanosAdmin(){
           <input id="admPlanoPeriodo_${k}" value="${(p.periodoTxt || '').replace(/"/g,'&quot;')}">
         </div>
       </div>
+      <label style="font-size:11px;font-weight:700">LINK MERCADO PAGO</label>
+      <input id="admPlanoCheckout_${k}" value="${(p.checkoutUrl || '').replace(/"/g,'&quot;')}">
       <label style="font-size:11px;font-weight:700">CÓDIGO PIX COPIA E COLA</label>
       <input id="admPlanoPix_${k}" value="${(p.pix || '').replace(/"/g,'&quot;')}">
     </div>`;
@@ -1187,6 +1238,7 @@ window.salvarConfigPlanosAdmin = async function(){
     let diasEditado = parseInt(document.getElementById('admPlanoDias_'+k)?.value, 10);
     if(isNaN(diasEditado) || diasEditado < 0) diasEditado = base.dias;
     let periodoEditado = (document.getElementById('admPlanoPeriodo_'+k)?.value || '').trim();
+    let checkoutEditado = (document.getElementById('admPlanoCheckout_'+k)?.value || base.checkoutUrl || '').trim();
     let pixEditado = (document.getElementById('admPlanoPix_'+k)?.value || base.pix).trim();
 
     novaConfigPlanos[k] = Object.assign({}, base, {
@@ -1197,6 +1249,7 @@ window.salvarConfigPlanosAdmin = async function(){
       valor: fmt(valEditado),
       dias: diasEditado,
       periodoTxt: periodoEditado,
+      checkoutUrl: checkoutEditado,
       pix: pixEditado,
       validadeTxt: base.tipo === 'VITALICIO' || diasEditado === 0 ? '♾️ Pra sempre, nunca vence' : '⏳ Vale por ' + diasEditado + (diasEditado === 1 ? ' dia' : ' dias')
     });
@@ -1331,7 +1384,7 @@ async function listarPagamentosAdmin(){
 }
 function valorEstimadoPlano(tipo){
   if(tipo==='VITALICIO') return obterValorNumericoPlano(PLANOS.vitalicio) || 450;
-  if(tipo==='ANUAL') return obterValorNumericoPlano(PLANOS.anual) || 190;
+  if(tipo==='ANUAL') return obterValorNumericoPlano(PLANOS.anual) || 199;
   if(tipo==='MENSAL') return obterValorNumericoPlano(PLANOS.mensal) || 19.90;
   if(tipo==='TESTE1REAL') return obterValorNumericoPlano(PLANOS.teste1real) || 1.00;
   return 0;
@@ -1364,6 +1417,12 @@ window.criarConta=async function(){let n=document.getElementById('cadNome').valu
 window.fazerLogin=async function(){let e=document.getElementById('loginEmail').value.trim().toLowerCase(),s=document.getElementById('loginSenha').value;let snap=await getDoc(doc(db,"revende_users",emailToId(e)));if(!snap.exists()||snap.data().senha!==s){document.getElementById('msgLogin').innerText='E-mail ou senha errados';return}usuarioAtual=snap.data();isAdminView=false;document.getElementById('barraAdmin').classList.add('hidden');if(estaBloqueado(usuarioAtual)){if(planoVencido(usuarioAtual) && !usuarioAtual.bloqueado){await setDoc(doc(db,"revende_users",emailToId(e)),{planoLiberado:false},{merge:true});}document.getElementById('nomePlano').innerText=usuarioAtual.nome;renderizarPlanosNasTelas();mostrar('telaPlanos');alert(usuarioAtual.bloqueado?'🔒 Sua conta está bloqueada! Renove seu plano.':'⏳ Seu plano / teste venceu! Renove para continuar.');return;}localStorage.setItem('revende_user',JSON.stringify({email:e}));abrirApp(usuarioAtual.nome,usuarioAtual.whats,usuarioAtual.marca)}
 window.sair=function(){localStorage.removeItem('revende_user');usuarioAtual=null;isAdminView=false;adminOriginal=null;document.getElementById('barraAdmin').classList.add('hidden');mostrar('telaHome')}
 window.abrirPlanosApp=function(){document.getElementById('nomePlano').innerText=usuarioAtual.nome;renderizarPlanosNasTelas();mostrar('telaPlanos')}
+window.abrirLinkCheckoutPlano=function(){
+  let p=PLANOS[planoPagamentoAtual];
+  let url=(p && p.checkoutUrl) ? p.checkoutUrl.trim() : '';
+  if(!url){alert('Link de pagamento não configurado para este plano.');return;}
+  window.open(url,'_blank');
+}
 window.abrirPagamentoPlano=async function(tipo){
   planoPagamentoAtual=tipo;
   let p=PLANOS[tipo]; if(!p) return;
@@ -1377,14 +1436,14 @@ window.abrirPagamentoPlano=async function(tipo){
   document.getElementById('validadePagamentoPlano').innerText=p.validadeTxt || '';
   document.getElementById('refPagamentoPlano').innerText=pagamentoIdAtual;
   document.getElementById('statusPagamentoPlano').innerText='PENDENTE';
-  document.getElementById('codigoPixPlano').innerText='Gerando código PIX dinâmico...';
-  atualizarQrCodePix('');
-  document.getElementById('msgPixPlano').innerText='Registrando cobrança PIX no Firestore...';
+  let btnMp = document.getElementById('btnLinkMercadoPago');
+  if(btnMp){
+    btnMp.classList.toggle('hidden', !(p.checkoutUrl && p.checkoutUrl.trim()));
+  }
+  atualizarVisibilidadeAreaPix('');
   mostrar('telaPagamentoPlano');
 
   if(!usuarioAtual || !usuarioAtual.email){
-    document.getElementById('codigoPixPlano').innerText='';
-    document.getElementById('msgPixPlano').innerText='⚠️ Faça login na sua conta para vincular e registrar o pagamento no banco.';
     return;
   }
 
@@ -1408,22 +1467,18 @@ window.abrirPagamentoPlano=async function(tipo){
       valor:valorFmt,
       valorNum:valorNum,
       dias:p.dias,
+      checkoutUrl:p.checkoutUrl || '',
       status:'PENDENTE',
       criadoEm:Date.now()
     },{merge:true});
-
-    document.getElementById('msgPixPlano').innerText='✅ Cobrança registrada no Firestore (Ref: '+pagamentoIdAtual+').';
   }catch(e){
     console.error('Erro ao salvar pagamento no Firestore:', e);
-    document.getElementById('codigoPixPlano').innerText='';
-    document.getElementById('msgPixPlano').innerText='❌ Não registrou no banco: '+(e.code || e.message || 'verifique as regras do Firestore.');
-    alert('❌ Erro ao registrar no banco de dados: '+(e.message || e.code || e));
+    atualizarVisibilidadeAreaPix('');
     return;
   }
 
   if(MAKE_CRIAR_PIX_URL && MAKE_CRIAR_PIX_URL.startsWith('http') && !MAKE_CRIAR_PIX_URL.includes('COLE_AQUI')){
     try{
-      document.getElementById('msgPixPlano').innerText='⏳ Gerando PIX dinâmico na API do Mercado Pago...';
       let resp=await fetch(MAKE_CRIAR_PIX_URL,{
         method:'POST',
         headers:{'Content-Type':'application/json'},
@@ -1440,45 +1495,38 @@ window.abrirPagamentoPlano=async function(tipo){
           valor:valorFmt,
           valorNum:valorNum,
           dias:p.dias,
+          checkoutUrl:p.checkoutUrl || '',
           notification_url:MAKE_CONFIRMAR_PIX_URL,
           criadoEm:Date.now()
         })
       });
       let rawText = await resp.text();
       let pixInfo = extrairPixResposta(rawText);
-      if(pixInfo.qrCode){
-        document.getElementById('codigoPixPlano').innerText=pixInfo.qrCode;
-        atualizarQrCodePix(pixInfo.qrCode, pixInfo.qrBase64);
+      if(pixInfo.qrCode || pixInfo.qrBase64){
         if(pixInfo.mpPaymentId){
           mpPaymentIdAtual = pixInfo.mpPaymentId;
           await setDoc(doc(db,"revende_pagamentos",pagamentoIdAtual),{
             mpPaymentId:pixInfo.mpPaymentId
           },{merge:true});
         }
-        document.getElementById('msgPixPlano').innerText='✅ PIX dinâmico gerado no Mercado Pago e salvo no banco. Pague e clique em CONSULTAR STATUS DO PLANO.';
+        atualizarVisibilidadeAreaPix(pixInfo.qrCode, pixInfo.qrBase64);
         return;
       }
       let payCheck = await getDoc(doc(db,"revende_pagamentos",pagamentoIdAtual));
       if(payCheck.exists()){
         let pixFirestore = extrairPixResposta(payCheck.data());
-        if(pixFirestore.qrCode){
+        if(pixFirestore.qrCode || pixFirestore.qrBase64){
           if(pixFirestore.mpPaymentId) mpPaymentIdAtual = pixFirestore.mpPaymentId;
-          document.getElementById('codigoPixPlano').innerText=pixFirestore.qrCode;
-          atualizarQrCodePix(pixFirestore.qrCode, pixFirestore.qrBase64);
-          document.getElementById('msgPixPlano').innerText='✅ PIX dinâmico carregado do Firestore. Pague e clique em CONSULTAR STATUS DO PLANO.';
+          atualizarVisibilidadeAreaPix(pixFirestore.qrCode, pixFirestore.qrBase64);
           return;
         }
       }
-      let resumoRetorno = (rawText || '').trim().slice(0, 140) || 'resposta vazia (HTTP '+resp.status+')';
-      document.getElementById('codigoPixPlano').innerText='';
-      document.getElementById('msgPixPlano').innerText='⚠️ Make retornou sem qr_code ('+resumoRetorno+'). Confira o módulo Webhook response no Make.';
+      atualizarVisibilidadeAreaPix('');
     }catch(e){
-      document.getElementById('codigoPixPlano').innerText='';
-      document.getElementById('msgPixPlano').innerText='⚠️ Falha ao comunicar com o Make para gerar o PIX dinâmico. Tente novamente.';
+      atualizarVisibilidadeAreaPix('');
     }
   }else{
-    document.getElementById('codigoPixPlano').innerText='';
-    document.getElementById('msgPixPlano').innerText='⚠️ Cole a URL do webhook do Make em MAKE_CRIAR_PIX_URL.';
+    atualizarVisibilidadeAreaPix('');
   }
 }
 window.copiarPixPlano=function(){copiarTexto(document.getElementById('codigoPixPlano').innerText,'✅ Código PIX copiado! Agora cola no seu banco!');}
@@ -1506,8 +1554,6 @@ async function ativarPlanoNoBancoPorPagamento(payData){
 }
 window.verificarStatusPagamentoNoFirestore=async function(){
   if(!usuarioAtual){mostrar('telaLogin');return;}
-  let msgEl=document.getElementById('msgPixPlano');
-  msgEl.innerText='🔄 Verificando se o pagamento é verdadeiro no banco e no Mercado Pago...';
   try{
     let userDocId=emailToId(usuarioAtual.email);
     let userSnap=await getDoc(doc(db,"revende_users",userDocId));
@@ -1522,8 +1568,7 @@ window.verificarStatusPagamentoNoFirestore=async function(){
       let planoAtivoNoBanco = temPlanoPagoAtivo(dadosUser);
       if(planoAtivoNoBanco || (payData && String(payData.status).toUpperCase()==='PAGO')){
         usuarioAtual=dadosUser;
-        document.getElementById('statusPagamentoPlano').innerText='PAGO ✅ (VERDADEIRO)';
-        msgEl.innerText='✅ Pagamento verdadeiro confirmado! Liberando seu plano...';
+        document.getElementById('statusPagamentoPlano').innerText='PAGO ✅';
         alert('✅ Pagamento confirmado! Seu plano '+(dadosUser.planoTipo||'')+' foi liberado.');
         abrirApp(usuarioAtual.nome,usuarioAtual.whats,usuarioAtual.marca);
         return;
@@ -1549,8 +1594,7 @@ window.verificarStatusPagamentoNoFirestore=async function(){
         if(verif.mpPaymentId && !mpPaymentIdAtual) mpPaymentIdAtual = verif.mpPaymentId;
         if(verif.verdadeiro){
           await ativarPlanoNoBancoPorPagamento(payData);
-          document.getElementById('statusPagamentoPlano').innerText='PAGO ✅ (VERDADEIRO)';
-          msgEl.innerText='✅ Pagamento verdadeiro aprovado pelo Mercado Pago! Liberando seu acesso...';
+          document.getElementById('statusPagamentoPlano').innerText='PAGO ✅';
           alert('✅ Pagamento aprovado no Mercado Pago! Seu plano '+(usuarioAtual.planoTipo||'')+' foi liberado.');
           abrirApp(usuarioAtual.nome,usuarioAtual.whats,usuarioAtual.marca);
           return;
@@ -1559,11 +1603,10 @@ window.verificarStatusPagamentoNoFirestore=async function(){
     }
 
     let stTxt = payData && payData.status ? payData.status : 'PENDENTE';
-    document.getElementById('statusPagamentoPlano').innerText=stTxt + ' (NÃO PAGO)';
-    msgEl.innerText='❌ Pagamento ainda FALSO / PENDENTE (status: '+stTxt+'). Realize o PIX no banco, aguarde alguns segundos e clique em CONSULTAR STATUS DO PLANO novamente.';
+    document.getElementById('statusPagamentoPlano').innerText=stTxt;
     alert('❌ Pagamento ainda não foi aprovado (Status: '+stTxt+'). Assim que o PIX for pago de verdade, clique novamente para liberar.');
   }catch(e){
-    msgEl.innerText='❌ Erro ao verificar pagamento. Tente novamente em instantes.';
+    alert('❌ Erro ao verificar pagamento. Tente novamente em instantes.');
   }
 }
 window.jaPagueiPlano=async function(){let u=usuarioAtual;let p=PLANOS[planoPagamentoAtual];let planoTxt=p?p.nome:planoPagamentoAtual;let msg='💄 NOVO PAGAMENTO - RevendePro\n\n📦 Plano: '+planoTxt+'\n🆔 Ref: '+(pagamentoIdAtual||'-')+'\n👤 Nome: '+u.nome+'\n📱 WhatsApp: '+u.whats+'\n📧 E-mail: '+u.email+'\n🏷️ Marca: '+(u.marca||'-')+'\n\n✅ Já fiz o PIX! Segue o comprovante:';window.open('https://wa.me/'+FONE_SUPORTE_WA+'?text='+encodeURIComponent(msg),'_blank');alert('✅ WhatsApp ('+FONE_SUPORTE_EXIBICAO+') aberto! Anexa o comprovante e envia!')}
@@ -1706,4 +1749,4 @@ carregarConfigPlanos();
 (function(){try{let s=localStorage.getItem('revende_user');if(s){let d=JSON.parse(s);getDoc(doc(db,"revende_users",emailToId(d.email))).then(snap=>{if(snap.exists()){usuarioAtual=snap.data();abrirApp(usuarioAtual.nome,usuarioAtual.whats,usuarioAtual.marca)}})}}catch(e){}})();
 </script>
 </body>
-  </html>
+</html>
