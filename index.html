@@ -634,7 +634,7 @@ button.small{
     <small id="validadePagamentoPlano" style="color:#71717a"></small><br>
     <small style="color:#0369a1;display:block;margin-top:4px">Ref.: <b id="refPagamentoPlano">-</b> • Status: <b id="statusPagamentoPlano">PENDENTE</b></small>
 
-    <div id="boxQrCodePix" style="margin:14px auto 10px;display:flex;flex-direction:column;align-items:center;gap:6px">
+    <div id="boxQrCodePix" class="hidden" style="margin:14px auto 10px;display:flex;flex-direction:column;align-items:center;gap:6px">
       <img id="imgQrCodePix" alt="QR Code PIX" style="width:190px;height:190px;border-radius:12px;border:1px solid #bae6fd;background:#fff;padding:8px">
       <small style="color:#0369a1">Escaneie o QR Code no app do seu banco ou use o Copia e Cola abaixo</small>
     </div>
@@ -645,7 +645,7 @@ button.small{
   <button style="background:#0284c7" onclick="copiarPixPlano()">📋 COPIAR CÓDIGO PIX</button>
   <p id="msgPixPlano" style="color:#0284c7;font-weight:600"></p>
 </div>
-<div class="box" style="text-align:left"><b>🔄 Confirmação via Mercado Pago + Make + Firestore:</b><br>1️⃣ Escaneie o QR Code ou copie o código PIX e realize o pagamento no seu banco<br>2️⃣ O gateway notifica o <b>Make</b>, que atualiza seu plano no <b>Firestore</b><br>3️⃣ Clique em <b>CONSULTAR STATUS DO PLANO</b> para verificar e liberar automaticamente</div>
+<div class="box" style="text-align:left"><b>🔄 Confirmação via Mercado Pago + Make + Firestore:</b><br>1️⃣ Escaneie o QR Code ou copie o código PIX e realize o pagamento no seu banco<br>2️⃣ O Mercado Pago notifica o <b>Make</b>, e o app também verifica se o pagamento é verdadeiro (`approved`)<br>3️⃣ Clique em <b>CONSULTAR STATUS DO PLANO</b> para validar e liberar automaticamente</div>
 <button class="green" onclick="verificarStatusPagamentoNoFirestore()">🔄 CONSULTAR STATUS DO PLANO</button>
 <button class="green" style="background:#25D366;margin-top:8px" onclick="jaPagueiPlano()">📱 MANDA COMPROVANTE NO WHATSAPP</button>
 <button class="gray" style="margin-top:8px" onclick="mostrar('telaPlanos')">⬅ VOLTAR P/ PLANOS</button>
@@ -706,7 +706,7 @@ button.small{
 
 <div id="listaPlanosAppSecao"></div>
 
-<div class="box" style="text-align:center"><b>🔄 Pagamento verificado via Make + Firestore</b><br><small>O plano só é liberado quando o Make atualiza seu status no Firestore.</small></div>
+<div class="box" style="text-align:center"><b>🔄 Pagamento verificado via Make + Firestore</b><br><small>O plano só é liberado quando o pagamento é confirmado como verdadeiro (`approved` / `PAGO`).</small></div>
 <button class="gray" style="margin-top:8px" onclick="mostrarSecao('secHomeApp')">🏠 VOLTAR</button>
 </div>
 
@@ -767,7 +767,8 @@ import { getFirestore, doc, setDoc, getDoc, getDocs, collection, addDoc, deleteD
 
 const FONE_SUPORTE_EXIBICAO = "15 93500-4144";
 const FONE_SUPORTE_WA = "5515935004144";
-const MAKE_CRIAR_PIX_URL = "COLE_AQUI_A_URL_DO_WEBHOOK_CRIAR_PIX_NO_MAKE";
+const MAKE_CRIAR_PIX_URL = "https://hook.eu1.make.com/y2hs287q77pxvwucwch5m2iusbjgixxx";
+const MAKE_CONFIRMAR_PIX_URL = "https://hook.eu1.make.com/y2hs287q77pxvwucwch5m2iusbjgixxx";
 
 const PIX_TESTE_1_REAL = "00020126580014br.gov.bcb.pix0136e72ca7cb-2825-4134-bed9-bfc9090b549052040000530398654041.005802BR5920JEFTE ALVES DA SILVA6009Sao Paulo62230519daqr17274583454551163041A2B";
 const PIX_MENSAL = "00020126580014br.gov.bcb.pix0136e72ca7cb-2825-4134-bed9-bfc9090b5490520400005303986540519.905802BR5920JEFTE ALVES DA SILVA6009Sao Paulo62230519daqr172745834551163048F4A";
@@ -891,27 +892,31 @@ const firebaseConfig = {
 };
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
-let usuarioAtual=null, clientes=[], pedidos=[], catalogos=[], planoPagamentoAtual='mensal', pagamentoIdAtual='', codigoAleatorioAtual='', codigoTipoAtual='MENSAL', filtroAdmin='todos', clienteDetalheId=null, editandoClienteId=null, emailRecuperacao='', emailBloquearAtual='', nomeBloquearAtual='', isAdminView=false, adminOriginal=null, revendedoraDetalheEmail='', revendedoraDetalhe=null;
+let usuarioAtual=null, clientes=[], pedidos=[], catalogos=[], planoPagamentoAtual='mensal', pagamentoIdAtual='', mpPaymentIdAtual='', codigoAleatorioAtual='', codigoTipoAtual='MENSAL', filtroAdmin='todos', clienteDetalheId=null, editandoClienteId=null, emailRecuperacao='', emailBloquearAtual='', nomeBloquearAtual='', isAdminView=false, adminOriginal=null, revendedoraDetalheEmail='', revendedoraDetalhe=null;
 let EMAIL_ADM = "jefaotransportetatui@gmail.com";
 
 function emailToId(e){return e.toLowerCase().trim().replace(/[^a-z0-9]/g,'_')}
 function fmt(v){return 'R$ '+(parseFloat(v)||0).toFixed(2).replace('.',',')}
 function atualizarQrCodePix(codigoPix, qrBase64 = ""){
+  let box = document.getElementById('boxQrCodePix');
   let img = document.getElementById('imgQrCodePix');
-  if(!img) return;
+  if(!img || !box) return;
   let base64Limpo = (qrBase64 || '').trim();
   if(base64Limpo){
     img.src = base64Limpo.startsWith('data:image')
       ? base64Limpo
       : 'data:image/png;base64,' + base64Limpo;
+    box.classList.remove('hidden');
     return;
   }
   let texto = (codigoPix || '').trim();
   if(!texto){
     img.removeAttribute('src');
+    box.classList.add('hidden');
     return;
   }
   img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data=' + encodeURIComponent(texto);
+  box.classList.remove('hidden');
 }
 function obterValorNumericoPlano(p){
   if(!p) return 0;
@@ -923,8 +928,24 @@ function obterValorNumericoPlano(p){
   }
   return 0;
 }
-function extrairPixResposta(data){
+function extrairPixResposta(raw){
+  let data = raw;
+  if(typeof data === 'string'){
+    let limpo = data.trim();
+    if(limpo.startsWith('000201')){
+      return { qrCode: limpo, qrBase64: '', mpPaymentId: '' };
+    }
+    try{ data = JSON.parse(limpo); }catch(e){ return { qrCode: '', qrBase64: '', mpPaymentId: '' }; }
+  }
+  if(Array.isArray(data)){
+    data = data[0] || {};
+  }
   if(!data || typeof data !== 'object') return { qrCode: '', qrBase64: '', mpPaymentId: '' };
+  if(typeof data.body === 'string'){
+    try{ data = JSON.parse(data.body); }catch(e){}
+  }else if(data.body && typeof data.body === 'object'){
+    data = data.body;
+  }
   let tx =
     (data.point_of_interaction && data.point_of_interaction.transaction_data) ||
     (data.data && data.data.point_of_interaction && data.data.point_of_interaction.transaction_data) ||
@@ -951,6 +972,31 @@ function extrairPixResposta(data){
   let mpPaymentId = String(data.mpPaymentId || data.id || (data.data && data.data.id) || '').trim();
 
   return { qrCode, qrBase64, mpPaymentId };
+}
+function interpretarVerificacaoPagamento(raw){
+  let data = raw;
+  if(typeof data === 'string'){
+    let txt = data.trim().toLowerCase();
+    if(txt === 'true' || txt === 'approved' || txt === 'pago'){
+      return { verdadeiro: true, status: 'approved', mpPaymentId: '' };
+    }
+    if(txt === 'false' || txt === 'pending' || txt === 'pendente' || txt === 'rejected' || txt === 'cancelled'){
+      return { verdadeiro: false, status: txt, mpPaymentId: '' };
+    }
+    try{ data = JSON.parse(data); }catch(e){ return { verdadeiro: false, status: 'PENDENTE', mpPaymentId: '' }; }
+  }
+  if(Array.isArray(data)) data = data[0] || {};
+  if(!data || typeof data !== 'object') return { verdadeiro: false, status: 'PENDENTE', mpPaymentId: '' };
+  if(typeof data.body === 'string'){
+    try{ data = JSON.parse(data.body); }catch(e){}
+  }else if(data.body && typeof data.body === 'object'){
+    data = data.body;
+  }
+  let st = String(data.status || (data.data && data.data.status) || '').trim().toLowerCase();
+  let flag = data.verdadeiro === true || data.pago === true || data.aprovado === true || data.valid === true || String(data.verdadeiro).toLowerCase() === 'true';
+  let verdadeiro = flag || st === 'approved' || st === 'pago' || st === 'accredited';
+  let mpId = String(data.mpPaymentId || data.id || (data.data && data.data.id) || '').trim();
+  return { verdadeiro, status: st || (verdadeiro ? 'approved' : 'PENDENTE'), mpPaymentId: mpId };
 }
 function normalizarPlanoObj(key, base, custom){
   let p = Object.assign({}, base, custom || {});
@@ -1324,6 +1370,7 @@ window.abrirPagamentoPlano=async function(tipo){
   let valorNum = obterValorNumericoPlano(p);
   let valorFmt = fmt(valorNum);
   pagamentoIdAtual = gerarPagamentoId(p.tipo);
+  mpPaymentIdAtual = '';
   document.getElementById('tituloPagamentoPlano').innerText='Pagamento - '+(p.tituloCurto || p.nome);
   document.getElementById('subPagamentoPlano').innerText='Você escolheu: '+(p.tituloCurto || p.nome);
   document.getElementById('valorPagamentoPlano').innerText=valorFmt;
@@ -1382,6 +1429,7 @@ window.abrirPagamentoPlano=async function(tipo){
         headers:{'Content-Type':'application/json'},
         body:JSON.stringify({
           evento:'GERAR_PIX_MERCADO_PAGO',
+          acao:'GERAR_PIX',
           pagamentoId:pagamentoIdAtual,
           userDocId:userDocId,
           email:usuarioAtual.email,
@@ -1392,15 +1440,17 @@ window.abrirPagamentoPlano=async function(tipo){
           valor:valorFmt,
           valorNum:valorNum,
           dias:p.dias,
+          notification_url:MAKE_CONFIRMAR_PIX_URL,
           criadoEm:Date.now()
         })
       });
-      let data=await resp.json().catch(()=>({}));
-      let pixInfo=extrairPixResposta(data);
+      let rawText = await resp.text();
+      let pixInfo = extrairPixResposta(rawText);
       if(pixInfo.qrCode){
         document.getElementById('codigoPixPlano').innerText=pixInfo.qrCode;
         atualizarQrCodePix(pixInfo.qrCode, pixInfo.qrBase64);
         if(pixInfo.mpPaymentId){
+          mpPaymentIdAtual = pixInfo.mpPaymentId;
           await setDoc(doc(db,"revende_pagamentos",pagamentoIdAtual),{
             mpPaymentId:pixInfo.mpPaymentId
           },{merge:true});
@@ -1408,44 +1458,112 @@ window.abrirPagamentoPlano=async function(tipo){
         document.getElementById('msgPixPlano').innerText='✅ PIX dinâmico gerado no Mercado Pago e salvo no banco. Pague e clique em CONSULTAR STATUS DO PLANO.';
         return;
       }
+      let payCheck = await getDoc(doc(db,"revende_pagamentos",pagamentoIdAtual));
+      if(payCheck.exists()){
+        let pixFirestore = extrairPixResposta(payCheck.data());
+        if(pixFirestore.qrCode){
+          if(pixFirestore.mpPaymentId) mpPaymentIdAtual = pixFirestore.mpPaymentId;
+          document.getElementById('codigoPixPlano').innerText=pixFirestore.qrCode;
+          atualizarQrCodePix(pixFirestore.qrCode, pixFirestore.qrBase64);
+          document.getElementById('msgPixPlano').innerText='✅ PIX dinâmico carregado do Firestore. Pague e clique em CONSULTAR STATUS DO PLANO.';
+          return;
+        }
+      }
+      let resumoRetorno = (rawText || '').trim().slice(0, 140) || 'resposta vazia (HTTP '+resp.status+')';
       document.getElementById('codigoPixPlano').innerText='';
-      document.getElementById('msgPixPlano').innerText='⚠️ O Make respondeu sem qr_code. Confira o módulo Webhook response.';
+      document.getElementById('msgPixPlano').innerText='⚠️ Make retornou sem qr_code ('+resumoRetorno+'). Confira o módulo Webhook response no Make.';
     }catch(e){
       document.getElementById('codigoPixPlano').innerText='';
       document.getElementById('msgPixPlano').innerText='⚠️ Falha ao comunicar com o Make para gerar o PIX dinâmico. Tente novamente.';
     }
   }else{
     document.getElementById('codigoPixPlano').innerText='';
-    document.getElementById('msgPixPlano').innerText='⚠️ Cole a URL do webhook do Make em MAKE_CRIAR_PIX_URL no index.html.';
+    document.getElementById('msgPixPlano').innerText='⚠️ Cole a URL do webhook do Make em MAKE_CRIAR_PIX_URL.';
   }
 }
 window.copiarPixPlano=function(){copiarTexto(document.getElementById('codigoPixPlano').innerText,'✅ Código PIX copiado! Agora cola no seu banco!');}
+async function ativarPlanoNoBancoPorPagamento(payData){
+  let userDocId = emailToId(usuarioAtual.email);
+  let p = PLANOS[planoPagamentoAtual];
+  let tipo = (payData && payData.planoTipo) || (p && p.tipo) || 'MENSAL';
+  let dias = tipo === 'VITALICIO' ? 0 : (parseInt(payData && payData.dias, 10) || (p && p.dias) || (tipo === 'ANUAL' ? 365 : tipo === 'TESTE1REAL' ? 1 : 30));
+  let validade = tipo === 'VITALICIO' ? null : Date.now() + dias * 24 * 60 * 60 * 1000;
+  let atualizacaoUser = {
+    planoLiberado: true,
+    bloqueado: false,
+    planoTipo: tipo,
+    planoValidade: validade
+  };
+  await setDoc(doc(db,"revende_users",userDocId),atualizacaoUser,{merge:true});
+  if(pagamentoIdAtual){
+    await setDoc(doc(db,"revende_pagamentos",pagamentoIdAtual),{
+      status:'PAGO',
+      pagoEm:Date.now(),
+      mpPaymentId:mpPaymentIdAtual || (payData && payData.mpPaymentId) || ''
+    },{merge:true});
+  }
+  usuarioAtual = Object.assign({}, usuarioAtual, atualizacaoUser);
+}
 window.verificarStatusPagamentoNoFirestore=async function(){
   if(!usuarioAtual){mostrar('telaLogin');return;}
   let msgEl=document.getElementById('msgPixPlano');
-  msgEl.innerText='🔄 Consultando status no Firestore...';
+  msgEl.innerText='🔄 Verificando se o pagamento é verdadeiro no banco e no Mercado Pago...';
   try{
-    let userSnap=await getDoc(doc(db,"revende_users",emailToId(usuarioAtual.email)));
+    let userDocId=emailToId(usuarioAtual.email);
+    let userSnap=await getDoc(doc(db,"revende_users",userDocId));
     let paySnap=pagamentoIdAtual ? await getDoc(doc(db,"revende_pagamentos",pagamentoIdAtual)) : null;
     let payData = paySnap && paySnap.exists() ? paySnap.data() : null;
+    if(payData && payData.mpPaymentId && !mpPaymentIdAtual){
+      mpPaymentIdAtual = String(payData.mpPaymentId);
+    }
+
     if(userSnap.exists()){
       let dadosUser=userSnap.data();
       let planoAtivoNoBanco = temPlanoPagoAtivo(dadosUser);
-      if(planoAtivoNoBanco || (payData && payData.status==='PAGO')){
+      if(planoAtivoNoBanco || (payData && String(payData.status).toUpperCase()==='PAGO')){
         usuarioAtual=dadosUser;
-        document.getElementById('statusPagamentoPlano').innerText='PAGO';
-        msgEl.innerText='✅ Pagamento confirmado no Firestore! Liberando seu plano...';
+        document.getElementById('statusPagamentoPlano').innerText='PAGO ✅ (VERDADEIRO)';
+        msgEl.innerText='✅ Pagamento verdadeiro confirmado! Liberando seu plano...';
         alert('✅ Pagamento confirmado! Seu plano '+(dadosUser.planoTipo||'')+' foi liberado.');
         abrirApp(usuarioAtual.nome,usuarioAtual.whats,usuarioAtual.marca);
         return;
       }
     }
+
+    if(MAKE_CONFIRMAR_PIX_URL && MAKE_CONFIRMAR_PIX_URL.startsWith('http')){
+      try{
+        let resp = await fetch(MAKE_CONFIRMAR_PIX_URL,{
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({
+            evento:'VERIFICAR_PAGAMENTO_MERCADO_PAGO',
+            acao:'VERIFICAR_PAGAMENTO',
+            pagamentoId:pagamentoIdAtual,
+            mpPaymentId:mpPaymentIdAtual || (payData && payData.mpPaymentId) || '',
+            userDocId:userDocId,
+            email:usuarioAtual.email
+          })
+        });
+        let rawResp = await resp.text();
+        let verif = interpretarVerificacaoPagamento(rawResp);
+        if(verif.mpPaymentId && !mpPaymentIdAtual) mpPaymentIdAtual = verif.mpPaymentId;
+        if(verif.verdadeiro){
+          await ativarPlanoNoBancoPorPagamento(payData);
+          document.getElementById('statusPagamentoPlano').innerText='PAGO ✅ (VERDADEIRO)';
+          msgEl.innerText='✅ Pagamento verdadeiro aprovado pelo Mercado Pago! Liberando seu acesso...';
+          alert('✅ Pagamento aprovado no Mercado Pago! Seu plano '+(usuarioAtual.planoTipo||'')+' foi liberado.');
+          abrirApp(usuarioAtual.nome,usuarioAtual.whats,usuarioAtual.marca);
+          return;
+        }
+      }catch(e){}
+    }
+
     let stTxt = payData && payData.status ? payData.status : 'PENDENTE';
-    document.getElementById('statusPagamentoPlano').innerText=stTxt;
-    msgEl.innerText='⏳ Ainda não consta como PAGO no Firestore (status atual: '+stTxt+'). Após o PIX cair e o Make atualizar o banco, clique novamente ou envie o comprovante no WhatsApp.';
-    alert('⏳ Status atual no Firestore: '+stTxt+'. Assim que o Make confirmar o pagamento no banco, seu acesso será liberado.');
+    document.getElementById('statusPagamentoPlano').innerText=stTxt + ' (NÃO PAGO)';
+    msgEl.innerText='❌ Pagamento ainda FALSO / PENDENTE (status: '+stTxt+'). Realize o PIX no banco, aguarde alguns segundos e clique em CONSULTAR STATUS DO PLANO novamente.';
+    alert('❌ Pagamento ainda não foi aprovado (Status: '+stTxt+'). Assim que o PIX for pago de verdade, clique novamente para liberar.');
   }catch(e){
-    msgEl.innerText='❌ Erro ao consultar o Firestore. Tente novamente em instantes.';
+    msgEl.innerText='❌ Erro ao verificar pagamento. Tente novamente em instantes.';
   }
 }
 window.jaPagueiPlano=async function(){let u=usuarioAtual;let p=PLANOS[planoPagamentoAtual];let planoTxt=p?p.nome:planoPagamentoAtual;let msg='💄 NOVO PAGAMENTO - RevendePro\n\n📦 Plano: '+planoTxt+'\n🆔 Ref: '+(pagamentoIdAtual||'-')+'\n👤 Nome: '+u.nome+'\n📱 WhatsApp: '+u.whats+'\n📧 E-mail: '+u.email+'\n🏷️ Marca: '+(u.marca||'-')+'\n\n✅ Já fiz o PIX! Segue o comprovante:';window.open('https://wa.me/'+FONE_SUPORTE_WA+'?text='+encodeURIComponent(msg),'_blank');alert('✅ WhatsApp ('+FONE_SUPORTE_EXIBICAO+') aberto! Anexa o comprovante e envia!')}
@@ -1579,7 +1697,7 @@ window.togglePagPedido=async function(id){let p=pedidos.find(x=>x._id===id);awai
 window.excluirPedido=async function(id){if(!confirm('Excluir pedido?'))return;await deleteDoc(doc(db,"revende_users",emailToId(usuarioAtual.email),"pedidos",id));await carregar()}
 window.cobrarCliente=async function(fone,nome,valor,produto){let p=pedidos.find(x=>x.clienteFone===fone&&x.produto===produto);let extra='';if(p){extra='\n📅 Entrega: '+fmtDataBR(p.dataEntrega)+'\n💰 Pagamento: '+fmtDataBR(p.dataPagamento)+'\n🔢 Parcelas: '+(p.parcelas||'1x');}let msg='Oi '+nome+'! 💄 Tudo bem? Passando pra lembrar do seu pedido: '+produto+' - '+fmt(valor)+extra+'\n💸 Consegue acertar pra mim? Obrigada! 💖';window.open('https://wa.me/55'+fone.replace(/\D/g,'')+'?text='+encodeURIComponent(msg),'_blank')}
 window.abrirApp=async function(n,w,m){if(verificarBloqueio()) return;document.getElementById('nomeUser').innerText=n;document.getElementById('whatsUser').innerText=w;document.getElementById('marcaUser').innerText=m;mostrar('telaApp');mostrarSecao('secHomeApp');await carregar()}
-window.atualizarPendentes=function(){let devendo=pedidos.filter(p=>p.pag!=='pago');let total=devendo.reduce((s,p)=>s+(parseFloat(p.valor)||0),0);let clientesDevendo=[...new Set(devendo.map(p=>p.clienteId))].length;document.getElementById('pendenteTotalTxt').innerText=fmt(total);document.getElementById('pendenteQtdTxt').innerText=clientesDevendo;let html='';[...devendo].reverse().forEach(p=>{html+='<div class="pedido" style="border-left:4px solid #f97316"><b>👤 '+p.clienteNome+'</b> - <span class="badge-red">💸 DEVENDO</span><br><small>💄 '+p.produto+' | 💰 '+fmt(p.valor)+' | 🔢 '+(p.parcelas||'1x')+'</small><br><small>📅 Entrega: '+fmtDataBR(p.dataEntrega)+' | 💰 Pagamento: '+fmtDataBR(p.dataPagamento)+'</small><br><div class="linha"><button class="small green" onclick="togglePagPedido(\''+p._id+'\');atualizarPendentes()">✅ Marcar como Pago</button><button class="small orange" onclick="cobrarCliente(\''+p.clienteFone+'',''+p.clienteNome+'',''+p.valor+'',''+p.produto+'\')">💰 Cobrar</button><button class="small" style="background:#db2777" onclick="abrirDetalheCliente(\''+p.clienteId+'\')">👁️ Ver Cliente</button></div></div>';});document.getElementById('listaPendentes').innerHTML=html||'<div class="box" style="text-align:center;background:#f0fdf4"><div style="font-size:36px">🎉</div><b>Ninguém te devendo!</b><br><small>Você recebeu tudo!</small></div>';}
+window.atualizarPendentes=function(){let devendo=pedidos.filter(p=>p.pag!=='pago');let total=devendo.reduce((s,p)=>s+(parseFloat(p.valor)||0),0);let clientesDevendo=[...new Set(devendo.map(p=>p.clienteId))].length;document.getElementById('pendenteTotalTxt').innerText=fmt(total);document.getElementById('pendenteQtdTxt').innerText=clientesDevendo;let html='';[...devendo].reverse().forEach(p=>{html+='<div class="pedido" style="border-left:4px solid #f97316"><b>👤 '+p.clienteNome+'</b> - <span class="badge-red">💸 DEVENDO</span><br><small>💄 '+p.produto+' | 💰 '+fmt(p.valor)+' | 🔢 '+(p.parcelas||'1x')+'</small><br><small>📅 Entrega: '+fmtDataBR(p.dataEntrega)+' | 💰 Pagamento: '+fmtDataBR(p.dataPagamento)+'</small><br><div class="linha"><button class="small green" onclick="togglePagPedido(\''+p._id+'\');atualizarPendentes()">✅ Marcar como Pago</button><button class="small orange" onclick="cobrarCliente(\''+p.clienteFone+'\',\''+p.clienteNome+'\',\''+p.valor+'\',\''+p.produto+'\')">💰 Cobrar</button><button class="small" style="background:#db2777" onclick="abrirDetalheCliente(\''+p.clienteId+'\')">👁️ Ver Cliente</button></div></div>';});document.getElementById('listaPendentes').innerHTML=html||'<div class="box" style="text-align:center;background:#f0fdf4"><div style="font-size:36px">🎉</div><b>Ninguém te devendo!</b><br><small>Você recebeu tudo!</small></div>';}
 window.cobrarTodosPendentes=function(){if(emPlanoGratis(usuarioAtual)){alert('🆓 Cobrança em lote é recurso dos planos pagos. No Plano Grátis você pode cobrar cada cliente individualmente ou assinar um plano!');mostrarSecao('secPlanoApp');return;}let devendo=pedidos.filter(p=>p.pag!=='pago');if(devendo.length===0){alert('Ninguém devendo! 🎉');return;}let total=devendo.reduce((s,p)=>s+(parseFloat(p.valor)||0),0);if(!confirm('Cobrar '+devendo.length+' pedidos pendentes? Total: '+fmt(total))) return;devendo.forEach((p,i)=>{setTimeout(()=>{let msg='Oi '+p.clienteNome+'! 💄 Lembrete: '+p.produto+' - '+fmt(p.valor)+' | 📅 Entrega: '+fmtDataBR(p.dataEntrega)+' | 💰 Pagamento: '+fmtDataBR(p.dataPagamento)+' | 🔢 '+(p.parcelas||'1x')+'\nConsegue acertar? Obrigada! 💖';window.open('https://wa.me/55'+p.clienteFone.replace(/\D/g,'')+'?text='+encodeURIComponent(msg),'_blank');},i*1200);});}
 function listar(){let busca=(document.getElementById('buscaCliente').value||'').toLowerCase();let total=0,pago=0,dev=0;pedidos.forEach(p=>{total+=parseFloat(p.valor)||0;if(p.pag==='pago')pago+=parseFloat(p.valor)||0;else dev+=parseFloat(p.valor)||0});document.getElementById('cxTotal').innerText=fmt(total);document.getElementById('cxPago').innerText=fmt(pago);document.getElementById('cxDevendo').innerText=fmt(dev);let htmlC='';clientes.filter(c=>!busca||c.nome.toLowerCase().includes(busca)).forEach(c=>{let totCliente=pedidos.filter(p=>p.clienteId===c._id).reduce((s,p)=>s+(parseFloat(p.valor)||0),0);let devCliente=pedidos.filter(p=>p.clienteId===c._id&&p.pag!=='pago').reduce((s,p)=>s+(parseFloat(p.valor)||0),0);htmlC+='<div class="cliente" style="cursor:pointer" onclick="abrirDetalheCliente(\''+c._id+'\')"><b>👤 '+c.nome+'</b> <span style="float:right">👁️ Ver tudo ›</span><br><small>📱 '+c.fone+' | 📍 '+(c.end||'-')+'</small><br><small>🛍️ Total: '+fmt(totCliente)+' | 💸 Devendo: <b style="color:#dc2626">'+fmt(devCliente)+'</b></small><br><div class="linha"><button class="small green" onclick="event.stopPropagation();cobrarCliente(\''+c.fone+'\',\''+c.nome+'\',\''+devCliente+'\',\'seus pedidos\')">💰 Cobrar</button><button class="small" style="background:#25D366" onclick="event.stopPropagation();window.open(\'https://wa.me/55'+c.fone.replace(/\D/g,'')+'?text=\'+encodeURIComponent(\'Oi '+c.nome+'! 💄\'))">📱 WhatsApp</button></div></div>'});document.getElementById('listaClientes').innerHTML=htmlC||'<p>Nenhuma cliente ainda.</p>';let sel=document.getElementById('pedCliente');sel.innerHTML='';clientes.forEach(c=>sel.innerHTML+='<option value="'+c._id+'">'+c.nome+'</option>');let htmlP='';[...pedidos].reverse().forEach(p=>{htmlP+='<div class="pedido"><b>👤 '+p.clienteNome+'</b> - <span class="'+(p.pag==='pago'?'badge-green':'badge-red')+'">'+(p.pag==='pago'?'✅ PAGO':'💸 DEVENDO')+'</span><br><small>💄 '+p.produto+' | 💰 '+fmt(p.valor)+' | 🔢 '+(p.parcelas||'1x')+'</small><br><small>📅 Entrega: '+fmtDataBR(p.dataEntrega)+' | 💰 Pagamento: '+fmtDataBR(p.dataPagamento)+'</small><br><small>📝 '+(p.obs||'')+'</small><br><div class="linha"><button class="small green" onclick="togglePagPedido(\''+p._id+'\')">'+(p.pag==='pago'?'Marcar Devendo':'Marcar Pago')+'</button><button class="small orange" onclick="cobrarCliente(\''+p.clienteFone+'\',\''+p.clienteNome+'\',\''+p.valor+'\',\''+p.produto+'\')">💰 Cobrar</button><button class="small red" onclick="excluirPedido(\''+p._id+'\')">🗑️</button></div></div>'});document.getElementById('listaPedidos').innerHTML=htmlP||'<p>Nenhum pedido ainda.</p>';document.getElementById('listaHome').innerHTML=htmlP||'<p>Nenhum pedido ainda.</p>';document.getElementById('listaCaixa').innerHTML=htmlP||'<p>Nada ainda.</p>';if(!document.getElementById('secPendentes').classList.contains('hidden')) atualizarPendentes();}
 window.listar=listar;
@@ -1588,4 +1706,4 @@ carregarConfigPlanos();
 (function(){try{let s=localStorage.getItem('revende_user');if(s){let d=JSON.parse(s);getDoc(doc(db,"revende_users",emailToId(d.email))).then(snap=>{if(snap.exists()){usuarioAtual=snap.data();abrirApp(usuarioAtual.nome,usuarioAtual.whats,usuarioAtual.marca)}})}}catch(e){}})();
 </script>
 </body>
-</html>
+  </html>
