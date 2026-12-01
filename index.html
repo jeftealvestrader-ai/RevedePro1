@@ -930,7 +930,8 @@ function atualizarVisibilidadeAreaPix(codigoPix, qrBase64 = "", msgErro = ""){
   let msgEl = document.getElementById('msgPixPlano');
   let codigoEl = document.getElementById('codigoPixPlano');
 
-  let texto = (codigoPix || '').trim();
+  let planoObj = PLANOS[planoPagamentoAtual];
+  let texto = (codigoPix || (planoObj && planoObj.pix) || '').trim();
   let base64Limpo = (qrBase64 || '').trim();
   let temPix = Boolean(texto || base64Limpo);
 
@@ -1044,7 +1045,7 @@ function interpretarVerificacaoPagamento(raw){
   if(Array.isArray(data)) data = data[0] || {};
   if(!data || typeof data !== 'object') return { verdadeiro: false, status: 'PENDENTE', mpPaymentId: '' };
   if(typeof data.body === 'string'){
-    try{ data = JSON.parse(data.body); }catch(e){}
+    try{ data = JSON.parse(data); }catch(e){}
   }else if(data.body && typeof data.body === 'object'){
     data = data.body;
   }
@@ -1447,6 +1448,7 @@ window.abrirPagamentoPlano=async function(tipo){
   pagamentoIdAtual = gerarPagamentoId(p.tipo);
   mpPaymentIdAtual = '';
   let tituloLimpo = limparEmojisTexto(p.tituloCurto || p.nome);
+  let pixInicial = (p.pix || '').trim();
   document.getElementById('tituloPagamentoPlano').innerText='Pagamento - '+tituloLimpo;
   document.getElementById('subPagamentoPlano').innerText='Você escolheu: '+tituloLimpo;
   document.getElementById('valorPagamentoPlano').innerText=valorFmt;
@@ -1457,7 +1459,7 @@ window.abrirPagamentoPlano=async function(tipo){
   if(btnMp){
     btnMp.classList.toggle('hidden', !(p.checkoutUrl && p.checkoutUrl.trim()));
   }
-  atualizarVisibilidadeAreaPix('');
+  atualizarVisibilidadeAreaPix(pixInicial, '');
   mostrar('telaPagamentoPlano');
 
   if(!usuarioAtual || !usuarioAtual.email){
@@ -1490,7 +1492,7 @@ window.abrirPagamentoPlano=async function(tipo){
     },{merge:true});
   }catch(e){
     console.error('Erro ao salvar pagamento no Firestore:', e);
-    atualizarVisibilidadeAreaPix('');
+    atualizarVisibilidadeAreaPix(pixInicial, '');
     return;
   }
 
@@ -1526,7 +1528,7 @@ window.abrirPagamentoPlano=async function(tipo){
             mpPaymentId:pixInfo.mpPaymentId
           },{merge:true});
         }
-        atualizarVisibilidadeAreaPix(pixInfo.qrCode, pixInfo.qrBase64);
+        atualizarVisibilidadeAreaPix(pixInfo.qrCode || pixInicial, pixInfo.qrBase64);
         return;
       }
       let payCheck = await getDoc(doc(db,"revende_pagamentos",pagamentoIdAtual));
@@ -1534,16 +1536,16 @@ window.abrirPagamentoPlano=async function(tipo){
         let pixFirestore = extrairPixResposta(payCheck.data());
         if(pixFirestore.qrCode || pixFirestore.qrBase64){
           if(pixFirestore.mpPaymentId) mpPaymentIdAtual = pixFirestore.mpPaymentId;
-          atualizarVisibilidadeAreaPix(pixFirestore.qrCode, pixFirestore.qrBase64);
+          atualizarVisibilidadeAreaPix(pixFirestore.qrCode || pixInicial, pixFirestore.qrBase64);
           return;
         }
       }
-      atualizarVisibilidadeAreaPix('');
+      atualizarVisibilidadeAreaPix(pixInicial, '');
     }catch(e){
-      atualizarVisibilidadeAreaPix('');
+      atualizarVisibilidadeAreaPix(pixInicial, '');
     }
   }else{
-    atualizarVisibilidadeAreaPix('');
+    atualizarVisibilidadeAreaPix(pixInicial, '');
   }
 }
 window.copiarPixPlano=function(){copiarTexto(document.getElementById('codigoPixPlano').innerText,'✅ Código PIX copiado! Agora cola no seu banco!');}
